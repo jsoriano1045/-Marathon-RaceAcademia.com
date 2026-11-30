@@ -31,5 +31,5 @@ document.querySelector('#inquiry-form').addEventListener('submit', (event) => {
     `Training interest: ${form.elements.trainingType.value}`,
     `Goals: ${form.elements.goals.value || 'Not provided'}`,
   ].join('\n');
-  window.location.href = `mailto:?subject=${encodeURIComponent('Soccer training inquiry')}&body=${encodeURIComponent(body)}`;
+  window.location.href = `mailto:?subject=${encodeURIComponent('Marathon>Race training inquiry')}&body=${encodeURIComponent(body)}`;
 });
