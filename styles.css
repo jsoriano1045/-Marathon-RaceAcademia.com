@@ -81,6 +81,8 @@ h2{font-size:clamp(42px,4.4vw,64px);line-height:1.08;letter-spacing:-.065em;marg
 .post-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .post-card{position:relative;height:640px;overflow:hidden;background:#111;border:1px solid var(--line)}
 .ig-frame{position:absolute;top:-68px;left:0;width:100%;height:820px;border:0;background:#111}
+.photo-card{height:auto;aspect-ratio:1;max-width:640px}
+.photo-card .ig-frame{top:-62px;height:calc(100% + 220px);pointer-events:none}
 .section-heading a{border-bottom:1px solid var(--lime);font-weight:700}
 .program-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .program-card{position:relative;min-height:450px;padding:28px 32px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background-size:cover;background-position:center;overflow:hidden}
