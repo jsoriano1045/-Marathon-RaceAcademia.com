@@ -69,6 +69,15 @@ h2{font-size:clamp(42px,4.4vw,64px);line-height:1.08;letter-spacing:-.065em;marg
 .plan-signoff{color:var(--ink)!important;font-weight:700}
 .plan>a{display:inline-block;margin-top:18px;padding-bottom:6px;border-bottom:1px solid var(--ink);font-size:12px;font-weight:700}
 .plan>a span{margin-left:16px}
+.trainer-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.7fr);gap:28px;align-items:start}
+.trainer-bio p{max-width:720px;margin:0 0 18px;color:#5f6c63;font-size:15px;line-height:1.8}
+.trainer-signoff{color:var(--ink)!important;font-weight:700}
+.trainer-aside{display:flex;flex-direction:column;gap:16px}
+.trainer-card{background:#fff;border:1px solid var(--line);padding:24px 26px}
+.trainer-card>span{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;color:#829078}
+.trainer-card strong{display:block;margin-top:12px;font:800 24px/1.2 "Manrope",sans-serif;letter-spacing:-.04em}
+.trainer-card p{margin:8px 0 0;color:var(--muted);font-size:14px}
+.trainer-card a{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;font-weight:700;border-bottom:1px solid var(--ink);padding-bottom:4px}
 .program-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .program-card{position:relative;min-height:450px;padding:28px 32px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background-size:cover;background-position:center;overflow:hidden}
 .individual{background-image:linear-gradient(180deg,rgba(13,28,21,.36),rgba(13,28,21,.25) 35%,rgba(13,28,21,.88)),url("https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=1000&q=85")}
@@ -109,7 +118,7 @@ h2{font-size:clamp(42px,4.4vw,64px);line-height:1.08;letter-spacing:-.065em;marg
 .form-button{width:100%;border:0;cursor:pointer;margin-top:22px;text-align:left}
 .form-note{font-size:11px;line-height:1.5;color:#6a776b;margin:12px 0 0}
 .footer{background:#101d17;color:#d2ddd1;padding:30px 6.3%;display:flex;align-items:center;justify-content:space-between}
-.footer p,.footer>a:last-child{font-size:9px;letter-spacing:.13em;font-weight:700;margin:0}
+.footer p,.footer>a{font-size:9px;letter-spacing:.13em;font-weight:700;margin:0}
 .footer-brand .brand-logo{height:36px;filter:brightness(0) invert(1)}
 @media(max-width:850px){
   .site-header{height:72px;padding:0 5%}
@@ -127,6 +136,7 @@ h2{font-size:clamp(42px,4.4vw,64px);line-height:1.08;letter-spacing:-.065em;marg
   .hero-actions{align-items:flex-start;flex-direction:column;gap:20px}
   .section{padding:80px 6%}
   .approach{gap:7%}
+  .trainer-layout{grid-template-columns:1fr}
   .contact-section{grid-template-columns:1fr 1fr;gap:6%;padding:80px 6%}
 }
 @media(max-width:600px){
