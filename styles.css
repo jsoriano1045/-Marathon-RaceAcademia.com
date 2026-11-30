@@ -8,6 +8,7 @@ button,a{ -webkit-tap-highlight-color:transparent}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9bbd29;outline-offset:3px}
 .site-header{height:88px;display:flex;align-items:center;justify-content:space-between;padding:0 6.3%;background:#fafbf6}
 .brand{display:inline-flex;align-items:center;gap:11px;flex-shrink:0}
+.brand-logo{display:block;height:46px;width:auto}
 .brand-mark{font:800 36px/1 "Manrope",sans-serif;letter-spacing:-5px}
 .brand-mark span{color:#9abd3c}
 .brand-name{font:800 13px/1 "Manrope",sans-serif;letter-spacing:.08em}
@@ -109,9 +110,10 @@ h2{font-size:clamp(42px,4.4vw,64px);line-height:1.08;letter-spacing:-.065em;marg
 .form-note{font-size:11px;line-height:1.5;color:#6a776b;margin:12px 0 0}
 .footer{background:#101d17;color:#d2ddd1;padding:30px 6.3%;display:flex;align-items:center;justify-content:space-between}
 .footer p,.footer>a:last-child{font-size:9px;letter-spacing:.13em;font-weight:700;margin:0}
-.footer-brand .brand-mark{font-size:30px}.footer-brand .brand-name{font-size:11px}.footer-brand .brand-name small{font-size:7px}
+.footer-brand .brand-logo{height:36px;filter:brightness(0) invert(1)}
 @media(max-width:850px){
   .site-header{height:72px;padding:0 5%}
+  .brand-logo{height:36px}
   .menu-toggle{display:flex;flex-direction:column;justify-content:center;gap:6px;background:none;border:0;padding:12px;cursor:pointer}
   .menu-toggle span{display:block;width:24px;height:2px;background:var(--ink)}
   .navigation{display:none;position:absolute;top:72px;left:0;right:0;z-index:5;background:#fafbf6;padding:20px 5% 25px;align-items:stretch;gap:0;box-shadow:0 10px 20px #17272018}
