@@ -108,7 +108,8 @@ h2{font-size:clamp(42px,4.4vw,64px);line-height:1.08;letter-spacing:-.065em;marg
 .approach-item p{font-size:13px;line-height:1.65;color:var(--muted);margin:0;max-width:300px}
 .item-symbol{font-size:17px}
 .player-section{display:grid;grid-template-columns:1fr 1fr;min-height:520px}
-.player-image{background:linear-gradient(rgba(18,36,26,.1),rgba(18,36,26,.2)),url("https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=85") center/cover}
+.player-image{background:#031208;display:grid;align-items:center}
+.player-image img{display:block;width:100%;height:auto}
 .player-copy{padding:100px 12%;align-self:center}
 .underlined-link{display:inline-block;border-bottom:1px solid var(--lime);padding-bottom:8px;margin-top:10px;font-size:12px;font-weight:700}
 .underlined-link span{margin-left:35px}
