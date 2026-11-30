@@ -1,3 +1,33 @@
+const matrix = document.querySelector('#matrix');
+if (matrix && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const ctx = matrix.getContext('2d');
+  const glyphs = '0123456789';
+  const fontSize = 16;
+  let columns = [];
+
+  const resize = () => {
+    matrix.width = window.innerWidth;
+    matrix.height = window.innerHeight;
+    columns = Array.from({ length: Math.ceil(matrix.width / fontSize) }, () => Math.random() * matrix.height / fontSize);
+  };
+
+  const draw = () => {
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
+    ctx.fillRect(0, 0, matrix.width, matrix.height);
+    ctx.font = `${fontSize}px monospace`;
+    columns.forEach((y, index) => {
+      ctx.fillStyle = Math.random() > 0.92 ? '#d8ffc8' : '#39ff14';
+      ctx.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], index * fontSize, y * fontSize);
+      columns[index] = y * fontSize > matrix.height && Math.random() > 0.975 ? 0 : y + 1;
+    });
+    requestAnimationFrame(draw);
+  };
+
+  resize();
+  draw();
+  window.addEventListener('resize', resize);
+}
+
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.navigation');
 const trainingType = document.querySelector('#training-type');
