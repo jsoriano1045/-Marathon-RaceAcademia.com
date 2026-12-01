@@ -8,6 +8,7 @@ if (matrix && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   let height = 0;
   let scan = 0;
   let drops = [];
+  let traces = [];
 
   const glyph = () => (Math.random() < 0.5
     ? digits[Math.floor(Math.random() * digits.length)]
@@ -23,6 +24,12 @@ if (matrix && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       speed: 0.28 + Math.random() * 0.42,
       text: glyph(),
       tick: Math.floor(Math.random() * 40),
+    }));
+    traces = Array.from({ length: 7 }, () => ({
+      y: Math.random() * height,
+      x: Math.random() * width,
+      speed: 0.6 + Math.random() * 1.1,
+      width: 80 + Math.random() * 180,
     }));
   };
 
@@ -40,6 +47,21 @@ if (matrix && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       ctx.fillText(drop.text, drop.x, drop.y);
       drop.y += drop.speed;
       if (drop.y > height + fontSize) drop.y = -fontSize * 2;
+    });
+    traces.forEach((trace) => {
+      ctx.strokeStyle = 'rgba(61, 255, 242, 0.28)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, trace.y);
+      ctx.lineTo(width, trace.y);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(61, 255, 242, 0.85)';
+      ctx.fillRect(trace.x, trace.y - 1.5, 18, 3);
+      trace.x += trace.speed;
+      if (trace.x > width) {
+        trace.x = -20;
+        trace.y = Math.random() * height;
+      }
     });
     const gradient = ctx.createLinearGradient(0, scan - 40, 0, scan + 40);
     gradient.addColorStop(0, 'rgba(57, 255, 20, 0)');
