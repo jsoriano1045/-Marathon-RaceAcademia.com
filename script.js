@@ -6,6 +6,7 @@ if (matrix && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const fontSize = 18;
   let width = 0;
   let height = 0;
+  let scan = 0;
   let drops = [];
 
   const glyph = () => (Math.random() < 0.5
@@ -35,11 +36,18 @@ if (matrix && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         drop.text = glyph();
         drop.tick = 0;
       }
-      ctx.fillStyle = Math.random() > 0.97 ? 'rgba(231, 244, 255, 0.82)' : 'rgba(92, 214, 255, 0.38)';
+      ctx.fillStyle = Math.random() > 0.97 ? 'rgba(232, 255, 232, 0.82)' : 'rgba(57, 255, 20, 0.38)';
       ctx.fillText(drop.text, drop.x, drop.y);
       drop.y += drop.speed;
       if (drop.y > height + fontSize) drop.y = -fontSize * 2;
     });
+    const gradient = ctx.createLinearGradient(0, scan - 40, 0, scan + 40);
+    gradient.addColorStop(0, 'rgba(57, 255, 20, 0)');
+    gradient.addColorStop(0.5, 'rgba(57, 255, 20, 0.16)');
+    gradient.addColorStop(1, 'rgba(57, 255, 20, 0)');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, scan - 40, width, 80);
+    scan = scan > height + 40 ? -40 : scan + 0.35;
     requestAnimationFrame(draw);
   };
 
