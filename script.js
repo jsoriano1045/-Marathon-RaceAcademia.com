@@ -1,25 +1,41 @@
 const matrix = document.querySelector('#matrix');
 if (matrix && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const ctx = matrix.getContext('2d');
-  const glyphs = '0123456789';
-  const fontSize = 16;
-  let columns = [];
+  let width = 0;
+  let height = 0;
+  let scan = 0;
+  const nodes = [];
 
   const resize = () => {
-    matrix.width = window.innerWidth;
-    matrix.height = window.innerHeight;
-    columns = Array.from({ length: Math.ceil(matrix.width / fontSize) }, () => Math.random() * matrix.height / fontSize);
+    width = matrix.width = window.innerWidth;
+    height = matrix.height = window.innerHeight;
+    nodes.length = 0;
+    const count = Math.min(42, Math.floor((width * height) / 32000));
+    for (let i = 0; i < count; i += 1) {
+      nodes.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 1.4 + 0.5,
+        a: Math.random() * 0.35 + 0.08,
+      });
+    }
   };
 
   const draw = () => {
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.08)';
-    ctx.fillRect(0, 0, matrix.width, matrix.height);
-    ctx.font = `${fontSize}px monospace`;
-    columns.forEach((y, index) => {
-      ctx.fillStyle = Math.random() > 0.92 ? '#d8ffc8' : '#39ff14';
-      ctx.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], index * fontSize, y * fontSize);
-      columns[index] = y * fontSize > matrix.height && Math.random() > 0.975 ? 0 : y + 1;
+    ctx.clearRect(0, 0, width, height);
+    nodes.forEach((node) => {
+      ctx.fillStyle = `rgba(92, 214, 255, ${node.a})`;
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, node.r, 0, Math.PI * 2);
+      ctx.fill();
     });
+    const gradient = ctx.createLinearGradient(0, scan - 36, 0, scan + 36);
+    gradient.addColorStop(0, 'rgba(92, 214, 255, 0)');
+    gradient.addColorStop(0.5, 'rgba(92, 214, 255, 0.14)');
+    gradient.addColorStop(1, 'rgba(92, 214, 255, 0)');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, scan - 36, width, 72);
+    scan = scan > height + 36 ? -36 : scan + 0.55;
     requestAnimationFrame(draw);
   };
 
