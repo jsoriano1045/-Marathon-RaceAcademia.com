@@ -1,41 +1,45 @@
 const matrix = document.querySelector('#matrix');
 if (matrix && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const ctx = matrix.getContext('2d');
+  const digits = '0123456789'.split('');
+  const elements = 'H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split(' ');
+  const fontSize = 18;
   let width = 0;
   let height = 0;
-  let scan = 0;
-  const nodes = [];
+  let drops = [];
+
+  const glyph = () => (Math.random() < 0.5
+    ? digits[Math.floor(Math.random() * digits.length)]
+    : elements[Math.floor(Math.random() * elements.length)]);
 
   const resize = () => {
     width = matrix.width = window.innerWidth;
     height = matrix.height = window.innerHeight;
-    nodes.length = 0;
-    const count = Math.min(42, Math.floor((width * height) / 32000));
-    for (let i = 0; i < count; i += 1) {
-      nodes.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: Math.random() * 1.4 + 0.5,
-        a: Math.random() * 0.35 + 0.08,
-      });
-    }
+    const count = Math.ceil(width / (fontSize * 1.7));
+    drops = Array.from({ length: count }, (_, index) => ({
+      x: index * fontSize * 1.7 + 4,
+      y: Math.random() * height,
+      speed: 0.28 + Math.random() * 0.42,
+      text: glyph(),
+      tick: Math.floor(Math.random() * 40),
+    }));
   };
 
   const draw = () => {
     ctx.clearRect(0, 0, width, height);
-    nodes.forEach((node) => {
-      ctx.fillStyle = `rgba(92, 214, 255, ${node.a})`;
-      ctx.beginPath();
-      ctx.arc(node.x, node.y, node.r, 0, Math.PI * 2);
-      ctx.fill();
+    ctx.font = `600 ${fontSize}px "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.textBaseline = 'top';
+    drops.forEach((drop) => {
+      drop.tick += 1;
+      if (drop.tick > 48) {
+        drop.text = glyph();
+        drop.tick = 0;
+      }
+      ctx.fillStyle = Math.random() > 0.97 ? 'rgba(231, 244, 255, 0.82)' : 'rgba(92, 214, 255, 0.38)';
+      ctx.fillText(drop.text, drop.x, drop.y);
+      drop.y += drop.speed;
+      if (drop.y > height + fontSize) drop.y = -fontSize * 2;
     });
-    const gradient = ctx.createLinearGradient(0, scan - 36, 0, scan + 36);
-    gradient.addColorStop(0, 'rgba(92, 214, 255, 0)');
-    gradient.addColorStop(0.5, 'rgba(92, 214, 255, 0.14)');
-    gradient.addColorStop(1, 'rgba(92, 214, 255, 0)');
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, scan - 36, width, 72);
-    scan = scan > height + 36 ? -36 : scan + 0.55;
     requestAnimationFrame(draw);
   };
 
