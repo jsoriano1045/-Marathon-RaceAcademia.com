@@ -64,9 +64,6 @@ h1 em,h2 em{font-family:"Chakra Petch",sans-serif;font-style:normal;font-weight:
 .ticker{background:rgba(1,12,6,.86);color:#d8ffc8;overflow:hidden;padding:18px 0;font-family:"Share Tech Mono",ui-monospace,monospace;border-block:1px solid rgba(57,255,20,.45)}
 .ticker div{display:flex;justify-content:center;align-items:center;gap:55px;white-space:nowrap;font-size:10px;font-weight:700;letter-spacing:.17em}
 .ticker b{font-size:16px;color:var(--lime)}
-.field-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px 6.3% 0;background:rgba(1,10,6,.62)}
-.field-photos figure{margin:0;overflow:hidden;border:1px solid var(--line);background:#020604;box-shadow:0 0 18px rgba(57,255,20,.08)}
-.field-photos img{display:block;width:100%;height:auto}
 .section{padding:115px 6.3%}
 .section-heading{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:45px}
 .slash{color:#39ff14;margin-right:8px;font-weight:700}
@@ -179,7 +176,7 @@ h2{font-size:clamp(36px,4vw,58px);line-height:1.05;letter-spacing:.02em;margin:2
   .post-card{height:72vh;min-height:520px}
   .plan-top{grid-template-columns:28px minmax(0,1fr)}
   .plan-price{grid-column:2;text-align:left;margin-top:8px}
-  .program-grid,.approach,.player-section,.contact-section,.field-photos{grid-template-columns:1fr}
+  .program-grid,.approach,.player-section,.contact-section{grid-template-columns:1fr}
   .program-card{min-height:410px;padding:25px}
   .approach-list{margin-top:25px}
   .player-image{min-height:340px}
