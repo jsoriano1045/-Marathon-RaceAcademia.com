@@ -85,6 +85,8 @@ h2{font-size:clamp(36px,4vw,58px);line-height:1.05;letter-spacing:.02em;margin:2
 .plan>a{display:inline-block;margin-top:18px;padding-bottom:6px;border-bottom:1px solid var(--lime);font-size:12px;font-weight:700}
 .plan>a span{margin-left:16px}
 .trainer-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.7fr);gap:28px;align-items:start}
+.trainer-photo{margin:0 0 24px;border:1px solid var(--line);background:#000;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);box-shadow:0 0 22px rgba(57,255,20,.1)}
+.trainer-photo img{display:block;width:100%;height:auto}
 .trainer-bio p{max-width:720px;margin:0 0 18px;color:var(--muted);font-size:15px;line-height:1.8}
 .trainer-signoff{color:var(--text)!important;font-weight:700}
 .trainer-aside{display:flex;flex-direction:column;gap:16px}
@@ -95,6 +97,7 @@ h2{font-size:clamp(36px,4vw,58px);line-height:1.05;letter-spacing:.02em;margin:2
 .trainer-card a{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;font-weight:700;border-bottom:1px solid var(--lime);padding-bottom:4px}
 .post-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .post-card{position:relative;height:640px;overflow:hidden;background:#111;border:1px solid var(--line)}
+.promo-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111}
 .ig-frame{position:absolute;top:-68px;left:0;width:100%;height:820px;border:0;background:#111}
 .section-heading a{border-bottom:1px solid var(--lime);font-weight:700}
 .program-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
