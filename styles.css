@@ -95,9 +95,9 @@ h2{font-size:clamp(36px,4vw,58px);line-height:1.05;letter-spacing:.02em;margin:2
 .trainer-card strong{display:block;margin-top:12px;font:600 18px/1.25 "Chakra Petch",sans-serif;letter-spacing:.02em}
 .trainer-card p{margin:8px 0 0;color:var(--muted);font-size:14px}
 .trainer-card a{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;font-weight:700;border-bottom:1px solid var(--lime);padding-bottom:4px}
-.post-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.post-card{position:relative;height:640px;overflow:hidden;background:#111;border:1px solid var(--line)}
-.promo-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111}
+.posts .post-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:980px;margin:0 auto}
+.posts .post-card{position:relative;height:min(72vh,640px);overflow:hidden;background:linear-gradient(180deg,rgba(2,14,8,.95),rgba(2,8,5,.95));border:1px solid rgba(57,255,20,.5);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);box-shadow:0 0 24px rgba(57,255,20,.14),0 0 30px rgba(61,255,242,.12)}
+.promo-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111;filter:saturate(1.05) contrast(1.03)}
 .ig-frame{position:absolute;top:-68px;left:0;width:100%;height:820px;border:0;background:#111}
 .section-heading a{border-bottom:1px solid var(--lime);font-weight:700}
 .program-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
