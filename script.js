@@ -82,6 +82,14 @@ const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.navigation');
 const trainingType = document.querySelector('#training-type');
 
+const promoVideo = document.querySelector('.promo-frame');
+if (promoVideo) {
+  promoVideo.addEventListener('play', () => {
+    promoVideo.muted = false;
+    promoVideo.volume = 1;
+  });
+}
+
 menuButton.addEventListener('click', () => {
   const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
   menuButton.setAttribute('aria-expanded', String(!isOpen));
