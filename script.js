@@ -90,6 +90,52 @@ if (promoVideo) {
   });
 }
 
+const shareVideoButton = document.querySelector('#share-video');
+const downloadVideoLink = document.querySelector('#download-video');
+if (shareVideoButton && downloadVideoLink) {
+  shareVideoButton.addEventListener('click', async () => {
+    const shareUrl = new URL(downloadVideoLink.href, window.location.href);
+    const shareData = {
+      title: 'Marathon>Race Soccer Academy',
+      text: 'INSIDE THE LAB — Marathon>Race Soccer Academy',
+      url: shareUrl.href,
+    };
+
+    try {
+      let file = null;
+      if (navigator.canShare) {
+        const response = await fetch(shareUrl.href);
+        if (response.ok) {
+          const blob = await response.blob();
+          file = new File([blob], 'marathon-race-academia.mp4', { type: 'video/mp4' });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              title: shareData.title,
+              text: shareData.text,
+              files: [file],
+            });
+            return;
+          }
+        }
+      }
+
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else {
+        await navigator.clipboard.writeText(shareUrl.href);
+        shareVideoButton.textContent = 'Video Link Copied';
+        window.setTimeout(() => {
+          shareVideoButton.textContent = 'Share Video';
+        }, 1800);
+      }
+    } catch (error) {
+      if (error?.name !== 'AbortError') {
+        console.error('Video sharing failed:', error);
+      }
+    }
+  });
+}
+
 const photoGallery = document.querySelector('.photo-gallery');
 const photoTrack = document.querySelector('.photo-track');
 const lightbox = document.querySelector('.gallery-lightbox');
