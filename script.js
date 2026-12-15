@@ -599,10 +599,10 @@ document.querySelector('#email-player')?.addEventListener('click', () => openPla
 document.querySelector('#sms-player')?.addEventListener('click', () => openPlayerNotification('sms'));
 
 document.querySelector('#export-csv')?.addEventListener('click', () => {
-  const rows = [['Player','Email','Age','Position','Date','Session','Attendance','Speed','Endurance','Ball Mastery','Fitness','Notes']];
+  const rows = [['Player','Email','Phone','Age','Position','Training Plan','Date','Session','Attendance','Speed','Endurance','Ball Mastery','Fitness','Notes']];
   dashboardPlayers.forEach((player) => {
     (player.sessions || []).forEach((session) => {
-      rows.push([player.name,player.email,player.age,player.position,session.date,session.type,session.attendance,session.speed,session.endurance,session.ball,session.fitness,session.notes]);
+      rows.push([player.name,player.email,player.phone,player.age,player.position,player.plan,session.date,session.type,session.attendance,session.speed,session.endurance,session.ball,session.fitness,session.notes]);
     });
   });
   const csv = rows.map((row) => row.map((value) => `"${String(value || '').replace(/"/g,'""')}"`).join(',')).join('\n');
