@@ -105,6 +105,24 @@ navigation.addEventListener('click', (event) => {
   }
 });
 
+document.addEventListener('click', (event) => {
+  if (!navigation.classList.contains('is-open')) return;
+  if (!event.target.closest('.site-header')) {
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Open navigation');
+    navigation.classList.remove('is-open');
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && navigation.classList.contains('is-open')) {
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Open navigation');
+    navigation.classList.remove('is-open');
+    menuButton.focus();
+  }
+});
+
 document.querySelectorAll('[data-program]').forEach((link) => {
   link.addEventListener('click', () => {
     trainingType.value = link.dataset.program;
