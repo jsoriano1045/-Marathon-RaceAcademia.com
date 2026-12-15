@@ -234,6 +234,7 @@ document.querySelector('#inquiry-form').addEventListener('submit', async (event)
   const payload = {
     name: form.elements.playerName.value,
     email: form.elements.playerEmail.value,
+    phone: form.elements.playerPhone.value,
     trainingInterest: form.elements.trainingType.value,
     goals: form.elements.goals.value || 'Not provided',
     _subject: 'Marathon>Race training inquiry',
@@ -271,8 +272,10 @@ const playerEmpty = document.querySelector('#player-empty');
 const playerEditor = document.querySelector('#player-editor');
 const playerNameInput = document.querySelector('#dashboard-player-name');
 const playerEmailInput = document.querySelector('#dashboard-player-email');
+const playerPhoneInput = document.querySelector('#dashboard-player-phone');
 const playerAgeInput = document.querySelector('#dashboard-player-age');
 const playerPositionInput = document.querySelector('#dashboard-player-position');
+const playerPlanInput = document.querySelector('#dashboard-player-plan');
 const sessionForm = document.querySelector('#session-form');
 const sessionHistoryList = document.querySelector('#session-history-list');
 
@@ -426,8 +429,10 @@ const renderSelectedPlayer = () => {
   playerEditor.hidden = false;
   playerNameInput.value = player.name || '';
   playerEmailInput.value = player.email || '';
+  playerPhoneInput.value = player.phone || '';
   playerAgeInput.value = player.age || '';
   playerPositionInput.value = player.position || '';
+  playerPlanInput.value = player.plan || '';
   const sessions = player.sessions || [];
   const presentCount = sessions.filter((session) => session.attendance === 'Present').length;
   const attendance = sessions.length ? Math.round((presentCount / sessions.length) * 100) : 0;
@@ -442,6 +447,12 @@ const renderSelectedPlayer = () => {
     item.innerHTML = `<strong>${escapeDashboardHtml(session.date)} · ${escapeDashboardHtml(session.type)} · ${escapeDashboardHtml(session.attendance)}</strong><span>Speed ${escapeDashboardHtml(session.speed || '-')} · Endurance ${escapeDashboardHtml(session.endurance || '-')} · Ball ${escapeDashboardHtml(session.ball || '-')} · Fitness ${escapeDashboardHtml(session.fitness || '-')}</span><p>${escapeDashboardHtml(session.notes || 'No coach notes.')}</p>`;
     sessionHistoryList.appendChild(item);
   });
+  renderAttendanceCalendar();
+  document.querySelector('#print-card-name').textContent = player.name || 'Unnamed Player';
+  document.querySelector('#print-card-plan').textContent = player.plan || 'No plan selected';
+  document.querySelector('#print-card-position').textContent = player.position || 'No position';
+  document.querySelector('#print-card-age').textContent = player.age ? `Age ${player.age}` : 'Age -';
+  document.querySelector('#print-card-attendance').textContent = `${attendance}% attendance`;
 };
 
 document.querySelector('#add-player')?.addEventListener('click', () => {
@@ -449,8 +460,10 @@ document.querySelector('#add-player')?.addEventListener('click', () => {
     id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
     name: 'New Player',
     email: '',
+    phone: '',
     age: '',
     position: '',
+    plan: '',
     sessions: [],
   };
   dashboardPlayers.push(player);
@@ -462,14 +475,16 @@ document.querySelector('#add-player')?.addEventListener('click', () => {
   playerNameInput.select();
 });
 
-[playerNameInput, playerEmailInput, playerAgeInput, playerPositionInput].forEach((input) => {
+[playerNameInput, playerEmailInput, playerPhoneInput, playerAgeInput, playerPositionInput, playerPlanInput].forEach((input) => {
   input?.addEventListener('input', () => {
     const player = selectedPlayer();
     if (!player) return;
     player.name = playerNameInput.value;
     player.email = playerEmailInput.value;
+    player.phone = playerPhoneInput.value;
     player.age = playerAgeInput.value;
     player.position = playerPositionInput.value;
+    player.plan = playerPlanInput.value;
     saveDashboard();
     renderPlayerList();
   });
@@ -509,6 +524,79 @@ sessionForm?.addEventListener('submit', (event) => {
 });
 
 playerSearch?.addEventListener('input', renderPlayerList);
+
+let calendarDate = new Date();
+
+const renderAttendanceCalendar = () => {
+  const grid = document.querySelector('#attendance-calendar-grid');
+  const title = document.querySelector('#attendance-calendar-title');
+  const player = selectedPlayer();
+  if (!grid || !title) return;
+  if (!player) {
+    grid.innerHTML = '';
+    title.textContent = 'Attendance Calendar';
+    return;
+  }
+  title.textContent = calendarDate.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+  grid.innerHTML = '';
+  ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach((label) => {
+    const span = document.createElement('span');
+    span.className = 'calendar-label';
+    span.textContent = label;
+    grid.appendChild(span);
+  });
+  const year = calendarDate.getFullYear();
+  const month = calendarDate.getMonth();
+  const firstDay = new Date(year, month, 1).getDay();
+  const days = new Date(year, month + 1, 0).getDate();
+  for (let i = 0; i < firstDay; i += 1) {
+    const blank = document.createElement('span');
+    grid.appendChild(blank);
+  }
+  for (let day = 1; day <= days; day += 1) {
+    const date = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    const session = (player.sessions || []).find((item) => item.date === date);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = String(day);
+    if (session) button.className = session.attendance === 'Present' ? 'present' : session.attendance === 'Absent' ? 'absent' : 'late';
+    button.title = session ? `${session.attendance} - ${session.type || 'Session'}` : 'No session logged';
+    grid.appendChild(button);
+  }
+};
+
+document.querySelector('#calendar-prev')?.addEventListener('click', () => {
+  calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth() - 1, 1);
+  renderAttendanceCalendar();
+});
+document.querySelector('#calendar-next')?.addEventListener('click', () => {
+  calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth() + 1, 1);
+  renderAttendanceCalendar();
+});
+
+const openPlayerNotification = (method) => {
+  const player = selectedPlayer();
+  if (!player) return;
+  const subject = encodeURIComponent('Marathon>Race training update');
+  const message = encodeURIComponent(`Hello ${player.name || 'Player'},\n\nHere is your Marathon>Race training update.\nPlan: ${player.plan || 'No plan selected'}\n\nPace Yourself. Trust the Process.`);
+  if (method === 'email') {
+    if (!player.email) {
+      window.alert('Add this player email address first.');
+      return;
+    }
+    window.location.href = `mailto:${encodeURIComponent(player.email)}?subject=${subject}&body=${message}`;
+  } else {
+    if (!player.phone) {
+      window.alert('Add this player phone number first.');
+      return;
+    }
+    const phone = player.phone.replace(/[^0-9+]/g, '');
+    window.location.href = `sms:${phone}?body=${message}`;
+  }
+};
+
+document.querySelector('#email-player')?.addEventListener('click', () => openPlayerNotification('email'));
+document.querySelector('#sms-player')?.addEventListener('click', () => openPlayerNotification('sms'));
 
 document.querySelector('#export-csv')?.addEventListener('click', () => {
   const rows = [['Player','Email','Age','Position','Date','Session','Attendance','Speed','Endurance','Ball Mastery','Fitness','Notes']];
@@ -559,7 +647,18 @@ document.querySelector('#print-report')?.addEventListener('click', () => {
     window.alert('Select a player before printing.');
     return;
   }
+  document.body.classList.remove('print-player-card-mode');
   window.print();
+});
+
+document.querySelector('#print-player-card')?.addEventListener('click', () => {
+  if (!selectedPlayer()) {
+    window.alert('Select a player before printing.');
+    return;
+  }
+  document.body.classList.add('print-player-card-mode');
+  window.print();
+  setTimeout(() => document.body.classList.remove('print-player-card-mode'), 500);
 });
 
 if (dashboardUnlocked && dashboardPlayers.length) {

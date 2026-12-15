@@ -260,7 +260,7 @@ h1 em,h2 em{color:var(--cyan);text-shadow:0 0 12px rgba(61,255,242,.4)}
 .player-editor-heading{display:flex;justify-content:space-between;align-items:end;gap:12px}
 .player-editor-heading>div{flex:1}
 .player-editor-heading input{width:100%;border:1px solid var(--lime);background:#07110b;color:var(--text);padding:12px;font:700 20px "Chakra Petch",sans-serif}
-.player-profile-grid{display:grid;grid-template-columns:2fr 80px 1.2fr;gap:12px;margin:16px 0}
+.player-profile-grid{display:grid;grid-template-columns:2fr 1.5fr 80px 1.2fr 1.5fr;gap:12px;margin:16px 0}
 .session-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
 .session-summary div{border:1px solid var(--line);padding:14px}
 .session-summary span{display:block;color:var(--muted);font-size:8px;letter-spacing:.12em}
@@ -277,16 +277,32 @@ h1 em,h2 em{color:var(--cyan);text-shadow:0 0 12px rgba(61,255,242,.4)}
 .session-history-item strong{display:block;color:var(--cyan)}
 .session-history-item span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
 .session-history-item p{margin:8px 0 0;font-size:12px;line-height:1.6}
+.player-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.attendance-calendar{border:1px solid var(--line);padding:12px;margin:14px 0}
+.attendance-calendar-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.attendance-calendar-heading h3{margin:0;font-size:16px}
+.attendance-calendar-heading button{min-width:38px;min-height:38px;padding:0}
+.attendance-calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.attendance-calendar-grid span,.attendance-calendar-grid button{min-height:38px;display:grid;place-items:center;border:1px solid var(--line);background:#07110b;color:var(--text);font-size:11px}
+.attendance-calendar-grid .calendar-label{border:0;background:transparent;color:var(--muted);font-size:8px;text-transform:uppercase}
+.attendance-calendar-grid button.present{border-color:var(--lime);background:rgba(57,255,20,.16)}
+.attendance-calendar-grid button.absent{border-color:#ff5b5b;background:rgba(255,91,91,.12)}
+.attendance-calendar-grid button.late{border-color:#ffd166;background:rgba(255,209,102,.12)}
+.print-player-card{display:none}
 @media print{
   .site-header,.ticker,.hero,.section:not(.coach-dashboard),.footer,.dashboard-lock,.dashboard-toolbar,.player-list-panel,.session-form{display:none!important}
   .coach-dashboard{padding:20px!important;border:0!important}
   .dashboard-layout{display:block!important}
   .player-detail{border:0!important}
   #progress-chart{max-height:260px!important}
+  .print-player-card-mode .player-detail>*:not(.print-player-card){display:none!important}
+  .print-player-card-mode .print-player-card{display:block!important;width:600px;margin:80px auto;padding:48px;border:2px solid #39ff14;text-align:center}
+  .print-player-card-mode .print-card-mark{font:700 26px "Chakra Petch",sans-serif;letter-spacing:.08em}
+  .print-player-card-mode .print-card-stats{display:flex;justify-content:center;gap:30px;margin-top:24px}
 }
 @media(max-width:850px){
   .dashboard-layout{grid-template-columns:1fr}
-  .player-profile-grid{grid-template-columns:1fr 90px}
+  .player-profile-grid{grid-template-columns:1fr 1fr}
   .session-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:600px){
