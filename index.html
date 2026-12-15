@@ -29,6 +29,7 @@
         <a href="#instagram">Video</a>
         <a href="#gallery">Gallery</a>
         <a href="#about">Who it's for</a>
+        <a href="#dashboard">Coach</a>
         <a class="button button-dark nav-cta" href="https://foractive.app.link/pro/marathonrace" target="_blank" rel="noopener noreferrer">Let's train <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
@@ -59,6 +60,100 @@
           <div class="image-index">01 / 03</div>
         </div>
         <div class="hero-side-label" aria-hidden="true">DEVELOPMENT WITH PURPOSE &nbsp; / &nbsp; EST. FOR THE LOVE OF THE GAME</div>
+      </section>
+
+      <section class="section coach-dashboard" id="dashboard">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow"><span class="slash">//</span> COACH CONTROL CENTER</div>
+            <h2>Player <em>progress.</em></h2>
+          </div>
+          <p>Record attendance, training metrics, and coach observations for each athlete.</p>
+        </div>
+
+        <div class="dashboard-lock" id="dashboard-lock">
+          <h3 id="dashboard-lock-title">Unlock Coach Dashboard</h3>
+          <p id="dashboard-lock-note">Set a 4-digit PIN to protect this browser dashboard.</p>
+          <input id="dashboard-pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="4-digit PIN" aria-label="Coach dashboard PIN">
+          <button class="button button-lime" id="dashboard-unlock" type="button">Unlock <span aria-hidden="true">↗</span></button>
+        </div>
+
+        <div class="dashboard-app" id="dashboard-app" hidden>
+          <div class="dashboard-toolbar">
+            <button class="dashboard-action" id="add-player" type="button">+ Add Player</button>
+            <button class="dashboard-action" id="export-csv" type="button">Export CSV</button>
+            <button class="dashboard-action" id="export-backup" type="button">Backup</button>
+            <label class="dashboard-action dashboard-upload" for="import-backup">Restore</label>
+            <input id="import-backup" type="file" accept="application/json" hidden>
+            <button class="dashboard-action" id="print-report" type="button">Print Report</button>
+          </div>
+
+          <div class="dashboard-layout">
+            <aside class="player-list-panel">
+              <label for="player-search">SEARCH PLAYERS</label>
+              <input id="player-search" type="search" placeholder="Name or position">
+              <div id="player-list" class="player-list"></div>
+            </aside>
+
+            <div class="player-detail">
+              <div id="player-empty" class="player-empty">Add a player to begin tracking progress.</div>
+
+              <div id="player-editor" hidden>
+                <div class="player-editor-heading">
+                  <div>
+                    <label for="dashboard-player-name">PLAYER NAME</label>
+                    <input id="dashboard-player-name" type="text" placeholder="Player name">
+                  </div>
+                  <button class="dashboard-danger" id="delete-player" type="button">Delete Player</button>
+                </div>
+
+                <div class="player-profile-grid">
+                  <div>
+                    <label for="dashboard-player-email">EMAIL</label>
+                    <input id="dashboard-player-email" type="email" placeholder="player@example.com">
+                  </div>
+                  <div>
+                    <label for="dashboard-player-age">AGE</label>
+                    <input id="dashboard-player-age" type="number" min="1" max="99">
+                  </div>
+                  <div>
+                    <label for="dashboard-player-position">POSITION</label>
+                    <input id="dashboard-player-position" type="text" placeholder="Midfield">
+                  </div>
+                </div>
+
+                <div class="session-summary">
+                  <div><span>SESSIONS</span><strong id="metric-sessions">0</strong></div>
+                  <div><span>ATTENDANCE</span><strong id="metric-attendance">0%</strong></div>
+                  <div><span>LATEST BALL MASTERY</span><strong id="metric-ball">-</strong></div>
+                </div>
+
+                <canvas id="progress-chart" width="760" height="280" aria-label="Player progress chart"></canvas>
+
+                <form id="session-form" class="session-form">
+                  <h3>Log a training session</h3>
+                  <div class="session-grid">
+                    <div><label for="session-date">DATE</label><input id="session-date" type="date" required></div>
+                    <div><label for="session-type">SESSION</label><input id="session-type" type="text" placeholder="Individual / Group" required></div>
+                    <div><label for="session-attendance">ATTENDANCE</label><select id="session-attendance"><option value="Present">Present</option><option value="Absent">Absent</option><option value="Late">Late</option></select></div>
+                    <div><label for="session-speed">SPEED / 100</label><input id="session-speed" type="number" min="0" max="100" placeholder="80"></div>
+                    <div><label for="session-endurance">ENDURANCE / 100</label><input id="session-endurance" type="number" min="0" max="100" placeholder="80"></div>
+                    <div><label for="session-ball">BALL MASTERY / 100</label><input id="session-ball" type="number" min="0" max="100" placeholder="80"></div>
+                    <div><label for="session-fitness">FITNESS / 100</label><input id="session-fitness" type="number" min="0" max="100" placeholder="80"></div>
+                  </div>
+                  <label for="session-notes">COACH NOTES</label>
+                  <textarea id="session-notes" rows="3" placeholder="Focus, improvements, and next steps"></textarea>
+                  <button class="button button-lime" type="submit">Save Session <span aria-hidden="true">↗</span></button>
+                </form>
+
+                <div class="session-history">
+                  <h3>Session history</h3>
+                  <div id="session-history-list"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <div class="ticker" aria-label="Training focus">

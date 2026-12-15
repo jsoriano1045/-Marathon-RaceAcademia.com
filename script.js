@@ -258,3 +258,312 @@ document.querySelector('#inquiry-form').addEventListener('submit', async (event)
     submitButton.innerHTML = 'Create training request <span aria-hidden="true">↗</span>';
   }
 });
+
+const dashboardLock = document.querySelector('#dashboard-lock');
+const dashboardApp = document.querySelector('#dashboard-app');
+const dashboardPin = document.querySelector('#dashboard-pin');
+const dashboardUnlock = document.querySelector('#dashboard-unlock');
+const dashboardLockTitle = document.querySelector('#dashboard-lock-title');
+const dashboardLockNote = document.querySelector('#dashboard-lock-note');
+const playerSearch = document.querySelector('#player-search');
+const playerList = document.querySelector('#player-list');
+const playerEmpty = document.querySelector('#player-empty');
+const playerEditor = document.querySelector('#player-editor');
+const playerNameInput = document.querySelector('#dashboard-player-name');
+const playerEmailInput = document.querySelector('#dashboard-player-email');
+const playerAgeInput = document.querySelector('#dashboard-player-age');
+const playerPositionInput = document.querySelector('#dashboard-player-position');
+const sessionForm = document.querySelector('#session-form');
+const sessionHistoryList = document.querySelector('#session-history-list');
+
+const dashboardStorageKey = 'marathonRaceCoachDashboardV1';
+const pinStorageKey = 'marathonRaceCoachPinV1';
+let dashboardPlayers = [];
+let selectedPlayerId = null;
+let dashboardUnlocked = false;
+
+try {
+  dashboardPlayers = JSON.parse(localStorage.getItem(dashboardStorageKey) || '[]');
+  if (!Array.isArray(dashboardPlayers)) dashboardPlayers = [];
+} catch {
+  dashboardPlayers = [];
+}
+
+const getStoredPin = () => localStorage.getItem(pinStorageKey);
+if (!getStoredPin()) {
+  dashboardLockTitle.textContent = 'Create Coach PIN';
+  dashboardLockNote.textContent = 'Choose a 4-digit PIN. This PIN protects data in this browser.';
+  dashboardUnlock.textContent = 'Create PIN';
+}
+
+const simplePinHash = (pin) => {
+  let hash = 0;
+  for (let i = 0; i < pin.length; i += 1) {
+    hash = ((hash << 5) - hash) + pin.charCodeAt(i);
+    hash |= 0;
+  }
+  return String(hash);
+};
+
+const saveDashboard = () => {
+  localStorage.setItem(dashboardStorageKey, JSON.stringify(dashboardPlayers));
+};
+
+dashboardUnlock?.addEventListener('click', () => {
+  const pin = dashboardPin.value.trim();
+  if (!/^\d{4}$/.test(pin)) {
+    dashboardLockNote.textContent = 'Enter exactly 4 digits.';
+    return;
+  }
+  const storedPin = getStoredPin();
+  if (!storedPin) {
+    localStorage.setItem(pinStorageKey, simplePinHash(pin));
+  } else if (storedPin !== simplePinHash(pin)) {
+    dashboardLockNote.textContent = 'Incorrect PIN. Try again.';
+    dashboardPin.value = '';
+    return;
+  }
+  dashboardUnlocked = true;
+  dashboardLock.hidden = true;
+  dashboardApp.hidden = false;
+  const sessionDate = document.querySelector('#session-date');
+  if (sessionDate) sessionDate.value = new Date().toISOString().slice(0, 10);
+  renderPlayerList();
+});
+
+const selectedPlayer = () => dashboardPlayers.find((player) => player.id === selectedPlayerId);
+
+const renderPlayerList = () => {
+  if (!playerList) return;
+  const search = (playerSearch?.value || '').trim().toLowerCase();
+  const filtered = dashboardPlayers.filter((player) =>
+    `${player.name} ${player.position} ${player.email}`.toLowerCase().includes(search)
+  );
+  playerList.innerHTML = '';
+  filtered.forEach((player) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = player.id === selectedPlayerId ? 'active' : '';
+    button.innerHTML = `<strong>${escapeDashboardHtml(player.name || 'Unnamed Player')}</strong><span>${escapeDashboardHtml(player.position || 'No position')} · ${player.sessions?.length || 0} sessions</span>`;
+    button.addEventListener('click', () => {
+      selectedPlayerId = player.id;
+      renderPlayerList();
+      renderSelectedPlayer();
+    });
+    playerList.appendChild(button);
+  });
+};
+
+function escapeDashboardHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;',
+  })[character]);
+}
+
+const drawProgressChart = (sessions) => {
+  const canvas = document.querySelector('#progress-chart');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const width = canvas.width;
+  const height = canvas.height;
+  ctx.clearRect(0, 0, width, height);
+  ctx.fillStyle = '#061008';
+  ctx.fillRect(0, 0, width, height);
+  ctx.strokeStyle = 'rgba(57,255,20,.12)';
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 5; i += 1) {
+    const y = 20 + i * ((height - 40) / 5);
+    ctx.beginPath();
+    ctx.moveTo(40, y);
+    ctx.lineTo(width - 20, y);
+    ctx.stroke();
+  }
+  const metrics = [
+    { key: 'speed', color: '#39ff14' },
+    { key: 'endurance', color: '#3dfff2' },
+    { key: 'ball', color: '#ffd166' },
+    { key: 'fitness', color: '#ff8fab' },
+  ];
+  const usable = sessions.filter((session) =>
+    ['speed', 'endurance', 'ball', 'fitness'].some((key) => Number.isFinite(Number(session[key])))
+  ).slice(-12);
+  if (usable.length === 0) {
+    ctx.fillStyle = '#8fbf9a';
+    ctx.font = '14px sans-serif';
+    ctx.fillText('Log sessions to build a progress chart.', 40, 140);
+    return;
+  }
+  const plotWidth = width - 60;
+  const plotHeight = height - 40;
+  const step = usable.length > 1 ? plotWidth / (usable.length - 1) : plotWidth;
+  metrics.forEach((metric) => {
+    ctx.strokeStyle = metric.color;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    usable.forEach((session, index) => {
+      const value = Number(session[metric.key]) || 0;
+      const x = 40 + step * index;
+      const y = height - 20 - (value / 100) * plotHeight;
+      if (index === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+  });
+};
+
+const renderSelectedPlayer = () => {
+  const player = selectedPlayer();
+  if (!player) {
+    playerEditor.hidden = true;
+    playerEmpty.hidden = false;
+    return;
+  }
+  playerEmpty.hidden = true;
+  playerEditor.hidden = false;
+  playerNameInput.value = player.name || '';
+  playerEmailInput.value = player.email || '';
+  playerAgeInput.value = player.age || '';
+  playerPositionInput.value = player.position || '';
+  const sessions = player.sessions || [];
+  const presentCount = sessions.filter((session) => session.attendance === 'Present').length;
+  const attendance = sessions.length ? Math.round((presentCount / sessions.length) * 100) : 0;
+  document.querySelector('#metric-sessions').textContent = sessions.length;
+  document.querySelector('#metric-attendance').textContent = `${attendance}%`;
+  document.querySelector('#metric-ball').textContent = sessions.length ? `${sessions[sessions.length - 1].ball || '-'}` : '-';
+  drawProgressChart(sessions);
+  sessionHistoryList.innerHTML = '';
+  [...sessions].reverse().forEach((session) => {
+    const item = document.createElement('article');
+    item.className = 'session-history-item';
+    item.innerHTML = `<strong>${escapeDashboardHtml(session.date)} · ${escapeDashboardHtml(session.type)} · ${escapeDashboardHtml(session.attendance)}</strong><span>Speed ${escapeDashboardHtml(session.speed || '-')} · Endurance ${escapeDashboardHtml(session.endurance || '-')} · Ball ${escapeDashboardHtml(session.ball || '-')} · Fitness ${escapeDashboardHtml(session.fitness || '-')}</span><p>${escapeDashboardHtml(session.notes || 'No coach notes.')}</p>`;
+    sessionHistoryList.appendChild(item);
+  });
+};
+
+document.querySelector('#add-player')?.addEventListener('click', () => {
+  const player = {
+    id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+    name: 'New Player',
+    email: '',
+    age: '',
+    position: '',
+    sessions: [],
+  };
+  dashboardPlayers.push(player);
+  selectedPlayerId = player.id;
+  saveDashboard();
+  renderPlayerList();
+  renderSelectedPlayer();
+  playerNameInput.focus();
+  playerNameInput.select();
+});
+
+[playerNameInput, playerEmailInput, playerAgeInput, playerPositionInput].forEach((input) => {
+  input?.addEventListener('input', () => {
+    const player = selectedPlayer();
+    if (!player) return;
+    player.name = playerNameInput.value;
+    player.email = playerEmailInput.value;
+    player.age = playerAgeInput.value;
+    player.position = playerPositionInput.value;
+    saveDashboard();
+    renderPlayerList();
+  });
+});
+
+document.querySelector('#delete-player')?.addEventListener('click', () => {
+  const player = selectedPlayer();
+  if (!player) return;
+  if (!window.confirm(`Delete ${player.name || 'this player'} and all session history?`)) return;
+  dashboardPlayers = dashboardPlayers.filter((item) => item.id !== player.id);
+  selectedPlayerId = dashboardPlayers[0]?.id || null;
+  saveDashboard();
+  renderPlayerList();
+  renderSelectedPlayer();
+});
+
+sessionForm?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const player = selectedPlayer();
+  if (!player) return;
+  player.sessions = player.sessions || [];
+  player.sessions.push({
+    date: document.querySelector('#session-date').value,
+    type: document.querySelector('#session-type').value,
+    attendance: document.querySelector('#session-attendance').value,
+    speed: document.querySelector('#session-speed').value,
+    endurance: document.querySelector('#session-endurance').value,
+    ball: document.querySelector('#session-ball').value,
+    fitness: document.querySelector('#session-fitness').value,
+    notes: document.querySelector('#session-notes').value,
+  });
+  saveDashboard();
+  sessionForm.reset();
+  document.querySelector('#session-date').value = new Date().toISOString().slice(0, 10);
+  renderPlayerList();
+  renderSelectedPlayer();
+});
+
+playerSearch?.addEventListener('input', renderPlayerList);
+
+document.querySelector('#export-csv')?.addEventListener('click', () => {
+  const rows = [['Player','Email','Age','Position','Date','Session','Attendance','Speed','Endurance','Ball Mastery','Fitness','Notes']];
+  dashboardPlayers.forEach((player) => {
+    (player.sessions || []).forEach((session) => {
+      rows.push([player.name,player.email,player.age,player.position,session.date,session.type,session.attendance,session.speed,session.endurance,session.ball,session.fitness,session.notes]);
+    });
+  });
+  const csv = rows.map((row) => row.map((value) => `"${String(value || '').replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'marathon-race-player-progress.csv';
+  link.click();
+  URL.revokeObjectURL(url);
+});
+
+document.querySelector('#export-backup')?.addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(dashboardPlayers, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'marathon-race-dashboard-backup.json';
+  link.click();
+  URL.revokeObjectURL(url);
+});
+
+document.querySelector('#import-backup')?.addEventListener('change', async (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const imported = JSON.parse(await file.text());
+    if (!Array.isArray(imported)) throw new Error('Invalid backup');
+    dashboardPlayers = imported;
+    selectedPlayerId = dashboardPlayers[0]?.id || null;
+    saveDashboard();
+    renderPlayerList();
+    renderSelectedPlayer();
+  } catch {
+    window.alert('The backup file could not be restored.');
+  }
+  event.target.value = '';
+});
+
+document.querySelector('#print-report')?.addEventListener('click', () => {
+  if (!selectedPlayer()) {
+    window.alert('Select a player before printing.');
+    return;
+  }
+  window.print();
+});
+
+if (dashboardUnlocked && dashboardPlayers.length) {
+  selectedPlayerId = dashboardPlayers[0].id;
+  renderPlayerList();
+  renderSelectedPlayer();
+}
