@@ -1,4 +1,4 @@
-const matrix = document.querySelector('#matrix');
+﻿const matrix = document.querySelector('#matrix');
 if (matrix && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const ctx = matrix.getContext('2d');
   const digits = '0123456789'.split('');
@@ -276,10 +276,6 @@ document.querySelector('#inquiry-form').addEventListener('submit', async (event)
 
 const dashboardLock = document.querySelector('#dashboard-lock');
 const dashboardApp = document.querySelector('#dashboard-app');
-const dashboardPin = document.querySelector('#dashboard-pin');
-const dashboardUnlock = document.querySelector('#dashboard-unlock');
-const dashboardLockTitle = document.querySelector('#dashboard-lock-title');
-const dashboardLockNote = document.querySelector('#dashboard-lock-note');
 const playerSearch = document.querySelector('#player-search');
 const playerList = document.querySelector('#player-list');
 const playerEmpty = document.querySelector('#player-empty');
@@ -293,60 +289,43 @@ const playerPlanInput = document.querySelector('#dashboard-player-plan');
 const sessionForm = document.querySelector('#session-form');
 const sessionHistoryList = document.querySelector('#session-history-list');
 
-const dashboardStorageKey = 'marathonRaceCoachDashboardV1';
-const pinStorageKey = 'marathonRaceCoachPinV1';
+const legacyStorageKey = 'marathonRaceCoachDashboardV1';
 let dashboardPlayers = [];
 let selectedPlayerId = null;
-let dashboardUnlocked = false;
-
-try {
-  dashboardPlayers = JSON.parse(localStorage.getItem(dashboardStorageKey) || '[]');
-  if (!Array.isArray(dashboardPlayers)) dashboardPlayers = [];
-} catch {
-  dashboardPlayers = [];
-}
-
-const getStoredPin = () => localStorage.getItem(pinStorageKey);
-if (!getStoredPin()) {
-  dashboardLockTitle.textContent = 'Create Coach PIN';
-  dashboardLockNote.textContent = 'Choose a 4-digit PIN. This PIN protects data in this browser.';
-  dashboardUnlock.textContent = 'Create PIN';
-}
-
-const simplePinHash = (pin) => {
-  let hash = 0;
-  for (let i = 0; i < pin.length; i += 1) {
-    hash = ((hash << 5) - hash) + pin.charCodeAt(i);
-    hash |= 0;
-  }
-  return String(hash);
-};
 
 const saveDashboard = () => {
-  localStorage.setItem(dashboardStorageKey, JSON.stringify(dashboardPlayers));
+  window.dispatchEvent(new CustomEvent('coach-save', { detail: dashboardPlayers }));
 };
 
-dashboardUnlock?.addEventListener('click', () => {
-  const pin = dashboardPin.value.trim();
-  if (!/^\d{4}$/.test(pin)) {
-    dashboardLockNote.textContent = 'Enter exactly 4 digits.';
-    return;
-  }
-  const storedPin = getStoredPin();
-  if (!storedPin) {
-    localStorage.setItem(pinStorageKey, simplePinHash(pin));
-  } else if (storedPin !== simplePinHash(pin)) {
-    dashboardLockNote.textContent = 'Incorrect PIN. Try again.';
-    dashboardPin.value = '';
-    return;
-  }
-  dashboardUnlocked = true;
-  dashboardLock.hidden = true;
-  dashboardApp.hidden = false;
-  const sessionDate = document.querySelector('#session-date');
-  if (sessionDate) sessionDate.value = new Date().toISOString().slice(0, 10);
-  renderPlayerList();
-});
+window.coachDashboard = {
+  legacyPlayers() {
+    try {
+      const data = JSON.parse(localStorage.getItem(legacyStorageKey) || '[]');
+      return Array.isArray(data) ? data : [];
+    } catch {
+      return [];
+    }
+  },
+  open(players) {
+    dashboardPlayers = Array.isArray(players) ? players : [];
+    if (!dashboardPlayers.some((player) => player.id === selectedPlayerId)) {
+      selectedPlayerId = dashboardPlayers[0]?.id || null;
+    }
+    dashboardLock.hidden = true;
+    dashboardApp.hidden = false;
+    const sessionDate = document.querySelector('#session-date');
+    if (sessionDate && !sessionDate.value) sessionDate.value = new Date().toISOString().slice(0, 10);
+    renderPlayerList();
+    renderSelectedPlayer();
+  },
+  close() {
+    dashboardPlayers = [];
+    selectedPlayerId = null;
+    dashboardApp.hidden = true;
+    dashboardLock.hidden = false;
+    renderPlayerList();
+  },
+};
 
 const selectedPlayer = () => dashboardPlayers.find((player) => player.id === selectedPlayerId);
 
@@ -674,9 +653,3 @@ document.querySelector('#print-player-card')?.addEventListener('click', () => {
   window.print();
   setTimeout(() => document.body.classList.remove('print-player-card-mode'), 500);
 });
-
-if (dashboardUnlocked && dashboardPlayers.length) {
-  selectedPlayerId = dashboardPlayers[0].id;
-  renderPlayerList();
-  renderSelectedPlayer();
-}

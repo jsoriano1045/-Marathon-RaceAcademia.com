@@ -10,7 +10,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css?v=21">
-    <script src="script.js?v=8" defer></script>
+    <script src="script.js?v=9" defer></script>
+    <script src="coach-auth.js?v=1" type="module"></script>
   </head>
   <body>
     <canvas id="matrix" aria-hidden="true"></canvas>
@@ -73,10 +74,15 @@
         </div>
 
         <div class="dashboard-lock" id="dashboard-lock">
-          <h3 id="dashboard-lock-title">Unlock Coach Dashboard</h3>
-          <p id="dashboard-lock-note">Set a 4-digit PIN to protect this browser dashboard.</p>
-          <input id="dashboard-pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="4-digit PIN" aria-label="Coach dashboard PIN">
-          <button class="button button-lime" id="dashboard-unlock" type="button">Unlock <span aria-hidden="true">↗</span></button>
+          <h3 id="dashboard-lock-title">Coach Sign In</h3>
+          <p id="dashboard-lock-note">Sign in with the coach account to open the dashboard.</p>
+          <form id="coach-login-form" novalidate>
+            <input id="coach-email" type="email" autocomplete="username" placeholder="Coach email" aria-label="Coach email" required>
+            <input id="coach-password" type="password" autocomplete="current-password" placeholder="Password" aria-label="Coach password" required>
+            <button class="button button-lime" id="coach-login" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+          </form>
+          <button class="button" id="coach-google" type="button">Sign in with Google</button>
+          <button class="dashboard-link" id="coach-reset" type="button">Forgot password?</button>
         </div>
 
         <div class="dashboard-app" id="dashboard-app" hidden>
@@ -87,6 +93,8 @@
             <label class="dashboard-action dashboard-upload" for="import-backup">Restore</label>
             <input id="import-backup" type="file" accept="application/json" hidden>
             <button class="dashboard-action" id="print-report" type="button">Print Report</button>
+            <button class="dashboard-action" id="coach-signout" type="button">Sign out</button>
+            <span class="dashboard-sync" id="dashboard-sync" role="status"></span>
           </div>
 
           <div class="dashboard-layout">
