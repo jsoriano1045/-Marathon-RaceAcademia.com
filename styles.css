@@ -101,6 +101,10 @@ h2{font-size:clamp(36px,4vw,58px);line-height:1.05;letter-spacing:.02em;margin:2
 .video-share-actions{position:absolute;z-index:5;right:16px;bottom:8px;left:16px;display:flex;gap:8px;justify-content:flex-end}
 .video-share-actions .dashboard-action{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;backdrop-filter:blur(8px);background:rgba(7,17,11,.92)}
  .video-share-actions .dashboard-action{width:auto;min-width:120px}
+.video-share-menu{position:absolute;right:0;bottom:48px;display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(280px,calc(100vw - 64px));padding:12px;border:1px solid var(--lime);background:#07110b;box-shadow:0 8px 24px #000}
+.video-share-menu[hidden]{display:none}
+.video-share-menu button{min-height:40px;border:1px solid var(--lime);background:#07110b;color:var(--text);cursor:pointer;font-family:"Share Tech Mono",ui-monospace,monospace;font-size:11px;text-transform:uppercase}
+.video-share-menu span{grid-column:1/-1;min-height:16px;color:var(--muted);font-size:11px;text-align:center}
 .photo-gallery{position:relative;max-width:980px;margin:18px auto 0;overflow:hidden;border-block:1px solid rgba(57,255,20,.28);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .photo-gallery-section{border-top:1px solid rgba(57,255,20,.32);border-bottom:1px solid rgba(57,255,20,.32);background:rgba(2,14,8,.78)}
 .photo-track{display:flex;width:max-content;gap:12px;padding:12px 0}

@@ -123,7 +123,25 @@ if (promoVideo) {
 
 const shareVideoButton = document.querySelector('#share-video');
 const downloadVideoLink = document.querySelector('#download-video');
-if (shareVideoButton && downloadVideoLink) {
+const shareMenu = document.querySelector('#video-share-menu');
+const shareStatus = document.querySelector('#share-status');
+
+const copyText = async (text) => {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const input = document.createElement('textarea');
+  input.value = text;
+  input.style.position = 'fixed';
+  input.style.opacity = '0';
+  document.body.appendChild(input);
+  input.select();
+  document.execCommand('copy');
+  input.remove();
+};
+
+if (shareVideoButton && downloadVideoLink && shareMenu) {
   shareVideoButton.addEventListener('click', async () => {
     const shareUrl = new URL(downloadVideoLink.href, window.location.href);
     const shareData = {
@@ -132,38 +150,38 @@ if (shareVideoButton && downloadVideoLink) {
       url: shareUrl.href,
     };
 
-    try {
-      let file = null;
-      if (navigator.canShare) {
-        const response = await fetch(shareUrl.href);
-        if (response.ok) {
-          const blob = await response.blob();
-          file = new File([blob], 'marathon-race-academia.mp4', { type: 'video/mp4' });
-          if (navigator.canShare({ files: [file] })) {
-            await navigator.share({
-              title: shareData.title,
-              text: shareData.text,
-              files: [file],
-            });
-            return;
-          }
-        }
-      }
-
-      if (navigator.share) {
+    if (navigator.share) {
+      try {
         await navigator.share(shareData);
-      } else {
-        await navigator.clipboard.writeText(shareUrl.href);
-        shareVideoButton.textContent = 'Video Link Copied';
-        window.setTimeout(() => {
-          shareVideoButton.textContent = 'Share Video';
-        }, 1800);
-      }
-    } catch (error) {
-      if (error?.name !== 'AbortError') {
-        console.error('Video sharing failed:', error);
+        return;
+      } catch (error) {
+        if (error?.name === 'AbortError') return;
       }
     }
+
+    shareMenu.hidden = !shareMenu.hidden;
+  });
+
+  document.querySelector('#share-copy')?.addEventListener('click', async () => {
+    const shareUrl = new URL(downloadVideoLink.href, window.location.href).href;
+    try {
+      await copyText(shareUrl);
+      shareStatus.textContent = 'Video link copied';
+    } catch {
+      shareStatus.textContent = 'Could not copy automatically';
+    }
+  });
+
+  document.querySelector('#share-facebook')?.addEventListener('click', () => {
+    const shareUrl = new URL(downloadVideoLink.href, window.location.href).href;
+    window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`, '_blank', 'noopener,noreferrer');
+  });
+
+  document.querySelector('#share-instagram')?.addEventListener('click', async () => {
+    const shareUrl = new URL(downloadVideoLink.href, window.location.href).href;
+    await copyText(shareUrl).catch(() => {});
+    shareStatus.textContent = 'Video link copied — paste it in Instagram';
+    window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer');
   });
 }
 
