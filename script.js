@@ -158,21 +158,12 @@ if (photoGallery && photoTrack) {
     event.preventDefault();
     openLightbox(link);
   });
-  photoTrack.addEventListener('mouseover', (event) => {
+  photoTrack.addEventListener('mouseenter', (event) => {
     const link = event.target.closest('[data-lightbox]');
-    if (!link || link.getAttribute('aria-hidden') === 'true') return;
+    if (!link || link.getAttribute('aria-hidden') === 'true' || window.matchMedia('(hover: none)').matches) return;
     clearTimeout(hoverTimer);
-    hoverTimer = setTimeout(() => openLightbox(link), 180);
-  });
-  photoTrack.addEventListener('mouseout', (event) => {
-    const link = event.target.closest('[data-lightbox]');
-    if (!link) return;
-    clearTimeout(hoverTimer);
-    if (!lightboxHovered) {
-      clearTimeout(closeTimer);
-      closeTimer = setTimeout(closeLightbox, 220);
-    }
-  });
+    hoverTimer = setTimeout(() => openLightbox(link), 220);
+  }, true);
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') closeLightbox();
