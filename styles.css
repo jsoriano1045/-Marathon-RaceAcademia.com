@@ -99,6 +99,7 @@ h2{font-size:clamp(36px,4vw,58px);line-height:1.05;letter-spacing:.02em;margin:2
 .posts .post-card{position:relative;height:min(72vh,640px);overflow:hidden;background:linear-gradient(180deg,rgba(2,14,8,.95),rgba(2,8,5,.95));border:1px solid rgba(57,255,20,.5);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);box-shadow:0 0 24px rgba(57,255,20,.14),0 0 30px rgba(61,255,242,.12)}
 .promo-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111;object-fit:contain;filter:saturate(1.05) contrast(1.03)}
 .photo-gallery{position:relative;max-width:980px;margin:18px auto 0;overflow:hidden;border-block:1px solid rgba(57,255,20,.28);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.photo-gallery-section{border-top:1px solid rgba(57,255,20,.32);border-bottom:1px solid rgba(57,255,20,.32);background:rgba(2,14,8,.78)}
 .photo-track{display:flex;width:max-content;gap:12px;padding:12px 0}
 .photo-gallery a{display:block;flex:0 0 220px;aspect-ratio:1;overflow:hidden;border:1px solid var(--line);background:#05100a;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);cursor:zoom-in}
 .photo-gallery img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease,filter .25s ease}
@@ -216,6 +217,24 @@ h1 em,h2 em{color:var(--cyan);text-shadow:0 0 12px rgba(61,255,242,.4)}
 .brand-logo{filter:brightness(0) invert(1) sepia(1) saturate(8) hue-rotate(75deg)}
 .inquiry-form{background:rgba(1,12,6,.94);color:var(--text);border:1px solid var(--lime);box-shadow:0 0 22px rgba(57,255,20,.14);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
 .inquiry-form input,.inquiry-form select,.inquiry-form textarea{color:var(--text);border-bottom-color:var(--lime)}
+.inquiry-form select{
+  min-height:48px;
+  appearance:auto;
+  -webkit-appearance:auto;
+  color-scheme:dark;
+  background:#07110b;
+  border:1px solid var(--lime);
+  padding:10px 38px 10px 12px;
+  color:#d8ffe4;
+  cursor:pointer;
+  position:relative;
+  z-index:10;
+}
+.inquiry-form select option{
+  background:#07110b;
+  color:#d8ffe4;
+  padding:12px;
+}
 .inquiry-form input::placeholder,.inquiry-form textarea::placeholder{color:#6d9a78}
 .form-note{color:var(--muted)}
 .app-connect{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:14px;padding:15px 18px;background:rgba(57,255,20,.08);border:1px solid var(--lime);color:var(--text);box-shadow:0 0 16px rgba(57,255,20,.12)}
