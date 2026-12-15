@@ -240,6 +240,9 @@ document.querySelector('#inquiry-form').addEventListener('submit', async (event)
     _subject: 'Marathon>Race training inquiry',
   };
 
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), 15000);
+
   try {
     const response = await fetch('https://formsubmit.co/ajax/sorianbryant@gmail.com', {
       method: 'POST',
@@ -248,13 +251,24 @@ document.querySelector('#inquiry-form').addEventListener('submit', async (event)
         Accept: 'application/json',
       },
       body: JSON.stringify(payload),
+      signal: controller.signal,
     });
     if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
+    const result = await response.json();
+    if (result.success !== 'true' && result.success !== true) {
+      throw new Error(result.message || 'The email service did not confirm the request.');
+    }
     status.textContent = 'Your training request was sent successfully.';
     form.reset();
   } catch (error) {
-    status.textContent = 'The request could not be sent. Please try again or use the ForActive app.';
+    if (error.name === 'AbortError') {
+      status.textContent = 'This is taking longer than expected. The request may have been received; please check your email before trying again.';
+    } else {
+      console.error('Training request submission failed:', error);
+      status.textContent = 'We could not confirm your request. Please check your email before trying again, or use the ForActive app.';
+    }
   } finally {
+    window.clearTimeout(timeoutId);
     submitButton.disabled = false;
     submitButton.innerHTML = 'Create training request <span aria-hidden="true">↗</span>';
   }
