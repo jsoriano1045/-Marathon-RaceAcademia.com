@@ -244,7 +244,7 @@ document.querySelector('#inquiry-form').addEventListener('submit', async (event)
   const timeoutId = window.setTimeout(() => controller.abort(), 15000);
 
   try {
-    const response = await fetch('https://formsubmit.co/ajax/sorianbryant@gmail.com', {
+    const response = await fetch('https://formsubmit.co/ajax/sorianobryant@gmail.com', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
