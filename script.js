@@ -102,6 +102,19 @@ if (window.location.hash === '#dashboard') openCoachDashboard();
 
 const promoVideo = document.querySelector('.promo-frame');
 if (promoVideo) {
+  const promoSources = [...promoVideo.querySelectorAll('source')];
+  promoSources.forEach((source) => {
+    source.addEventListener('error', () => {
+      const nextSource = promoSources.find((item) => item !== source && item.dataset.fallbackTried !== 'true');
+      if (!nextSource) return;
+      nextSource.dataset.fallbackTried = 'true';
+      promoVideo.src = nextSource.src;
+      promoVideo.load();
+    });
+  });
+  promoVideo.addEventListener('volumechange', () => {
+    if (!promoVideo.muted && promoVideo.volume === 0) promoVideo.volume = 1;
+  });
   promoVideo.addEventListener('play', () => {
     promoVideo.muted = false;
     promoVideo.volume = 1;
