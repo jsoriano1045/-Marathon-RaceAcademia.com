@@ -142,23 +142,7 @@ const copyText = async (text) => {
 };
 
 if (shareVideoButton && downloadVideoLink && shareMenu) {
-  shareVideoButton.addEventListener('click', async () => {
-    const shareUrl = new URL(downloadVideoLink.href, window.location.href);
-    const shareData = {
-      title: 'Marathon>Race Soccer Academy',
-      text: 'INSIDE THE LAB — Marathon>Race Soccer Academy',
-      url: shareUrl.href,
-    };
-
-    if (navigator.share) {
-      try {
-        await navigator.share(shareData);
-        return;
-      } catch (error) {
-        if (error?.name === 'AbortError') return;
-      }
-    }
-
+  shareVideoButton.addEventListener('click', () => {
     shareMenu.hidden = !shareMenu.hidden;
   });
 
