@@ -222,13 +222,39 @@ document.querySelectorAll('[data-program]').forEach((link) => {
   });
 });
 
-document.querySelector('#inquiry-form').addEventListener('submit', (event) => {
+document.querySelector('#inquiry-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
-  const body = [
-    `Player name: ${form.elements.playerName.value}`,
-    `Training interest: ${form.elements.trainingType.value}`,
-    `Goals: ${form.elements.goals.value || 'Not provided'}`,
-  ].join('\n');
-  window.location.href = `mailto:sorianbryant@gmail.com?subject=${encodeURIComponent('Marathon>Race training inquiry')}&body=${encodeURIComponent(body)}`;
+  const submitButton = form.querySelector('button[type="submit"]');
+  const status = document.querySelector('#form-status');
+  submitButton.disabled = true;
+  submitButton.textContent = 'Sending request...';
+  status.textContent = 'Sending your training request...';
+
+  const payload = {
+    name: form.elements.playerName.value,
+    email: form.elements.playerEmail.value,
+    trainingInterest: form.elements.trainingType.value,
+    goals: form.elements.goals.value || 'Not provided',
+    _subject: 'Marathon>Race training inquiry',
+  };
+
+  try {
+    const response = await fetch('https://formsubmit.co/ajax/sorianbryant@gmail.com', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+    if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
+    status.textContent = 'Your training request was sent successfully.';
+    form.reset();
+  } catch (error) {
+    status.textContent = 'The request could not be sent. Please try again or use the ForActive app.';
+  } finally {
+    submitButton.disabled = false;
+    submitButton.innerHTML = 'Create training request <span aria-hidden="true">↗</span>';
+  }
 });

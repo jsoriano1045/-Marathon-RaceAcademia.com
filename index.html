@@ -315,6 +315,8 @@
           <h3>Let's talk training <span aria-hidden="true">↗</span></h3>
           <label for="player-name">PLAYER NAME</label>
           <input id="player-name" name="playerName" type="text" placeholder="Your name" required>
+          <label for="player-email">YOUR EMAIL</label>
+          <input id="player-email" name="playerEmail" type="email" placeholder="you@example.com" required>
           <label for="training-type">I'M INTERESTED IN</label>
           <select id="training-type" name="trainingType" required>
             <option value="" selected disabled>Choose your plan</option>
@@ -329,7 +331,7 @@
           <label for="goals">A LITTLE ABOUT YOUR GOALS</label>
           <textarea id="goals" name="goals" rows="2" placeholder="What would you like to work on?"></textarea>
           <button class="button button-lime form-button" type="submit">Create training request <span aria-hidden="true">↗</span></button>
-          <p class="form-note">This opens your email app and sends the request to sorianbryant@gmail.com.</p>
+          <p class="form-note" id="form-status" role="status" aria-live="polite">Requests are sent directly to sorianbryant@gmail.com.</p>
         </form>
         <a class="app-connect" href="https://foractive.app.link/pro/marathonrace" target="_blank" rel="noopener noreferrer">
           <span>
