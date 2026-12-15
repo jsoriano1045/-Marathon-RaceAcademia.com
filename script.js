@@ -238,6 +238,7 @@ document.querySelector('#inquiry-form').addEventListener('submit', async (event)
     trainingInterest: form.elements.trainingType.value,
     goals: form.elements.goals.value || 'Not provided',
     _subject: 'Marathon>Race training inquiry',
+    _autoresponse: `Hi ${form.elements.playerName.value}, thank you for contacting Marathon>Race Soccer Academy! We received your training request and Coach Bryant will reach out to you soon. If you need anything in the meantime, just reply to this email.`,
   };
 
   const controller = new AbortController();
@@ -258,7 +259,7 @@ document.querySelector('#inquiry-form').addEventListener('submit', async (event)
     if (result.success !== 'true' && result.success !== true) {
       throw new Error(result.message || 'The email service did not confirm the request.');
     }
-    status.textContent = 'Your training request was sent successfully.';
+    status.textContent = 'Your training request was sent successfully. A confirmation email is on its way to you.';
     form.reset();
   } catch (error) {
     if (error.name === 'AbortError') {
