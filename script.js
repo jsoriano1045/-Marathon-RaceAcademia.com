@@ -81,6 +81,24 @@ if (matrix && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.navigation');
 const trainingType = document.querySelector('#training-type');
+const coachSignInLink = document.querySelector('#coach-sign-in-link');
+const coachDashboardSection = document.querySelector('#dashboard');
+
+const openCoachDashboard = () => {
+  if (!coachDashboardSection) return;
+  coachDashboardSection.hidden = false;
+  menuButton?.setAttribute('aria-expanded', 'false');
+  menuButton?.setAttribute('aria-label', 'Open navigation');
+  navigation?.classList.remove('is-open');
+  coachDashboardSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+
+coachSignInLink?.addEventListener('click', (event) => {
+  event.preventDefault();
+  openCoachDashboard();
+});
+
+if (window.location.hash === '#dashboard') openCoachDashboard();
 
 const promoVideo = document.querySelector('.promo-frame');
 if (promoVideo) {
@@ -358,6 +376,7 @@ window.coachDashboard = {
     if (!dashboardPlayers.some((player) => player.id === selectedPlayerId)) {
       selectedPlayerId = dashboardPlayers[0]?.id || null;
     }
+    coachDashboardSection.hidden = false;
     dashboardLock.hidden = true;
     dashboardApp.hidden = false;
     const sessionDate = document.querySelector('#session-date');

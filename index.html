@@ -9,8 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=22">
-    <script src="script.js?v=10" defer></script>
+    <link rel="stylesheet" href="styles.css?v=23">
+    <script src="script.js?v=11" defer></script>
     <script src="coach-auth.js?v=1" type="module"></script>
   </head>
   <body>
@@ -30,7 +30,7 @@
         <a href="#instagram">Video</a>
         <a href="#gallery">Gallery</a>
         <a href="#about">Who it's for</a>
-        <a href="#dashboard">Coach Sign In</a>
+        <a id="coach-sign-in-link" href="#dashboard">Coach Sign In</a>
         <a class="button button-dark nav-cta" href="https://foractive.app.link/pro/marathonrace" target="_blank" rel="noopener noreferrer">Let's train <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
@@ -63,7 +63,7 @@
         <div class="hero-side-label" aria-hidden="true">DEVELOPMENT WITH PURPOSE &nbsp; / &nbsp; EST. FOR THE LOVE OF THE GAME</div>
       </section>
 
-      <section class="section coach-dashboard" id="dashboard">
+      <section class="section coach-dashboard" id="dashboard" hidden>
         <div class="section-heading">
           <div>
             <div class="eyebrow"><span class="slash">//</span> COACH CONTROL CENTER</div>
