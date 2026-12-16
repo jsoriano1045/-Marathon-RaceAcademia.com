@@ -298,13 +298,14 @@ const setLanguage = (language) => {
   document.title = language === 'es'
     ? 'Marathon Soccer Academy | Entrena con propósito'
     : 'Marathon Soccer Academy | Train with purpose';
+  if (!window.__marathonOriginalText) window.__marathonOriginalText = new WeakMap();
   const textNodes = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   let node;
   while ((node = textNodes.nextNode())) {
     const current = node.textContent.trim();
     if (!current) continue;
-    if (!node.dataset.originalText) node.dataset.originalText = current;
-    const original = node.dataset.originalText;
+    if (!window.__marathonOriginalText.has(node)) window.__marathonOriginalText.set(node, current);
+    const original = window.__marathonOriginalText.get(node);
     node.textContent = language === 'es' && spanishTranslations[original]
       ? node.textContent.replace(current, spanishTranslations[original])
       : node.textContent.replace(current, original);
