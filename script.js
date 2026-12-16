@@ -582,31 +582,38 @@ document.querySelector('#inquiry-form').addEventListener('submit', async (event)
     name: form.elements.playerName.value,
     email: form.elements.playerEmail.value,
     phone: form.elements.playerPhone.value,
+    title: form.elements.trainingType.value,
     trainingInterest: form.elements.trainingType.value,
     goals: form.elements.goals.value || 'Not provided',
-    _subject: 'Marathon>Race training inquiry',
-    _autoresponse: `Hi ${form.elements.playerName.value}, thank you for contacting Marathon>Race Soccer Academy! We received your training request and Coach Bryant will reach out to you soon. If you need anything in the meantime, just reply to this email.`,
+    message: [
+      `Phone: ${form.elements.playerPhone.value}`,
+      `Training interest: ${form.elements.trainingType.value}`,
+      `Goals: ${form.elements.goals.value || 'Not provided'}`,
+    ].join('\n'),
+    time: new Date().toLocaleString(),
+    reply_to: form.elements.playerEmail.value,
   };
 
   const controller = new AbortController();
   const timeoutId = window.setTimeout(() => controller.abort(), 15000);
 
   try {
-    const response = await fetch('https://formsubmit.co/ajax/sorianobryant@gmail.com', {
+    const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
-      body: JSON.stringify(payload),
+      body: JSON.stringify({
+        service_id: 'service_qobpagi',
+        template_id: 'template_kuhquwn',
+        user_id: '_iMtQcelk8DLoV9Hz',
+        template_params: payload,
+      }),
       signal: controller.signal,
     });
     if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
-    const result = await response.json();
-    if (result.success !== 'true' && result.success !== true) {
-      throw new Error(result.message || 'The email service did not confirm the request.');
-    }
-    status.textContent = 'Your training request was sent successfully. A confirmation email is on its way to you.';
+    status.textContent = 'Your training request was sent successfully.';
     form.reset();
   } catch (error) {
     if (error.name === 'AbortError') {
