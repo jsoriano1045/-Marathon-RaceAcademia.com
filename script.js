@@ -234,6 +234,7 @@ const spanishTranslations = {
   'COACHED AT': 'ENTRENÓ EN',
   'SOCIAL MEDIA': 'REDES SOCIALES',
   'INSIDE THE LAB': 'DENTRO DEL LABORATORIO',
+  'INSIDE THE': 'DENTRO DEL',
   'LAB.': 'LABORATORIO.',
   'An inside look at Marathon>Race training sessions.': 'Una mirada interna a las sesiones de entrenamiento de Marathon>Race.',
   'Share Video': 'Compartir video',
