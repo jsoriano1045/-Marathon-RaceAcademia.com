@@ -81,6 +81,272 @@ if (matrix && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.navigation');
 const trainingType = document.querySelector('#training-type');
+const languageToggle = document.querySelector('#language-toggle');
+
+const spanishTranslations = {
+  'Plans': 'Planes',
+  'Our approach': 'Nuestra filosofía',
+  'Trainer': 'Entrenador',
+  'Video': 'Video',
+  'Gallery': 'Galería',
+  'Who it\'s for': 'Para quién es',
+  'Coach Sign In': 'Acceso de entrenador',
+  'Español / English': 'English / Español',
+  'Let\'s train': 'Vamos a entrenar',
+  'FOR PLAYERS WHO WANT MORE': 'PARA JUGADORES QUE QUIEREN MÁS',
+  'Better players.': 'Mejores jugadores.',
+  'Built here.': 'Hechos aquí.',
+  'Every great player starts somewhere. Build your skills, find your confidence, and take your game further.': 'Todo gran jugador empieza en algún lugar. Desarrolla tus habilidades, encuentra tu confianza y lleva tu juego más lejos.',
+  'Explore training': 'Explorar entrenamientos',
+  'Get to know us': 'Conócenos',
+  'Open in ForActive': 'Abrir en ForActive',
+  'THE WORK YOU PUT IN TODAY': 'EL TRABAJO QUE HACES HOY',
+  'SHOWS UP ON GAME DAY.': 'SE VE EL DÍA DEL PARTIDO.',
+  'MADE FOR THE GAME': 'HECHO PARA EL JUEGO',
+  'YOUR GAME. YOUR JOURNEY.': 'TU JUEGO. TU CAMINO.',
+  'Put in the work.': 'Haz el trabajo.',
+  'See the progress.': 'Ve el progreso.',
+  'DEVELOPMENT WITH PURPOSE   /   EST. FOR THE LOVE OF THE GAME': 'DESARROLLO CON PROPÓSITO   /   POR AMOR AL JUEGO',
+  'COACH CONTROL CENTER': 'CENTRO DE CONTROL DEL ENTRENADOR',
+  'Player': 'Jugador',
+  'progress.': 'progreso.',
+  'Record attendance, training metrics, and coach observations for each athlete.': 'Registra asistencia, métricas de entrenamiento y observaciones del entrenador para cada atleta.',
+  'Sign in with the coach account to open the dashboard.': 'Inicia sesión con la cuenta de entrenador para abrir el panel.',
+  'Sign in': 'Iniciar sesión',
+  'Sign in with Google': 'Iniciar sesión con Google',
+  'Forgot password?': '¿Olvidaste tu contraseña?',
+  'Coach email': 'Correo del entrenador',
+  'Password': 'Contraseña',
+  '+ Add Player': '+ Agregar jugador',
+  'Export CSV': 'Exportar CSV',
+  'Backup': 'Copia de seguridad',
+  'Restore': 'Restaurar',
+  'Print Report': 'Imprimir informe',
+  'Sign out': 'Cerrar sesión',
+  'SEARCH PLAYERS': 'BUSCAR JUGADORES',
+  'Name or position': 'Nombre o posición',
+  'Add a player to begin tracking progress.': 'Agrega un jugador para comenzar a registrar su progreso.',
+  'PLAYER NAME': 'NOMBRE DEL JUGADOR',
+  'Player name': 'Nombre del jugador',
+  'Delete Player': 'Eliminar jugador',
+  'EMAIL': 'CORREO',
+  'PHONE': 'TELÉFONO',
+  'AGE': 'EDAD',
+  'POSITION': 'POSICIÓN',
+  'Midfield': 'Centrocampista',
+  'TRAINING PLAN': 'PLAN DE ENTRENAMIENTO',
+  'No plan selected': 'Ningún plan seleccionado',
+  'Print Player Card': 'Imprimir tarjeta del jugador',
+  'Email Player': 'Enviar correo al jugador',
+  'SMS Player': 'Enviar SMS al jugador',
+  'Attendance Calendar': 'Calendario de asistencia',
+  'SESSIONS': 'SESIONES',
+  'ATTENDANCE': 'ASISTENCIA',
+  'LATEST BALL MASTERY': 'ÚLTIMO DOMINIO DEL BALÓN',
+  'Log a training session': 'Registrar una sesión de entrenamiento',
+  'DATE': 'FECHA',
+  'SESSION': 'SESIÓN',
+  'Present': 'Presente',
+  'Absent': 'Ausente',
+  'Late': 'Tarde',
+  'SPEED / 100': 'VELOCIDAD / 100',
+  'ENDURANCE / 100': 'RESISTENCIA / 100',
+  'BALL MASTERY / 100': 'DOMINIO DEL BALÓN / 100',
+  'FITNESS / 100': 'CONDICIÓN FÍSICA / 100',
+  'COACH NOTES': 'NOTAS DEL ENTRENADOR',
+  'Save Session': 'Guardar sesión',
+  'Session history': 'Historial de sesiones',
+  'THE GAME IS YOURS': 'EL JUEGO ES TUYO',
+  'PUT IN THE WORK': 'PONLE TRABAJO',
+  'GROW THROUGH THE GAME': 'CRECE CON EL JUEGO',
+  'TRAINING WITH COACH SORIANO': 'ENTRENAMIENTO CON EL ENTRENADOR SORIANO',
+  'Choose your': 'Elige tu',
+  'plan.': 'plan.',
+  'Marathon>Race plans for players who want to build over time. Listed prices do not include the service fee.': 'Los planes de Marathon>Race son para jugadores que quieren mejorar con el tiempo. Los precios no incluyen la tarifa de servicio.',
+  'The Pacemaker': 'El Marcapasos',
+  'The Foundation': 'La Fundación',
+  'The Progression': 'La Progresión',
+  'The Commitment': 'El Compromiso',
+  'The Blueprint': 'El Plan',
+  'The Collective': 'Lo Colectivo',
+  'Running Partner · 30–45 min': 'Compañero de carrera · 30–45 min',
+  'Individual session · 1.5 hr': 'Sesión individual · 1.5 h',
+  '4-session bundle': 'Paquete de 4 sesiones',
+  '8 sessions monthly': '8 sesiones mensuales',
+  'Performance data tracking': 'Seguimiento de datos de rendimiento',
+  'Class package · Group session 4+': 'Paquete de clases · Sesión grupal 4+',
+  '+ Service Fee': '+ Tarifa de servicio',
+  '1 session': '1 sesión',
+  'Expires after 1 session': 'Vence después de 1 sesión',
+  '4 sessions': '4 sesiones',
+  'Renews: 1 month or 4 sessions': 'Renueva: 1 mes o 4 sesiones',
+  'Auto-Pay': 'Pago automático',
+  '8 sessions': '8 sesiones',
+  'Renews: 1 month, 8-session limit': 'Renueva: 1 mes, límite de 8 sesiones',
+  'Minimum commitment: 2 months': 'Compromiso mínimo: 2 meses',
+  'Unlimited sessions': 'Sesiones ilimitadas',
+  'Renews: 1 month': 'Renueva: 1 mes',
+  'Minimum commitment: 12 months': 'Compromiso mínimo: 12 meses',
+  '1 class/event': '1 clase/evento',
+  'Expires: 1 month': 'Vence: 1 mes',
+  'Auto-Pay recommended': 'Se recomienda el pago automático',
+  'New purchases and renewals': 'Compras nuevas y renovaciones',
+  'Request this plan': 'Solicitar este plan',
+  'The Pacemaker — Running Partner': 'El Marcapasos — Compañero de carrera',
+  'The Foundation — Individual session': 'La Fundación — Sesión individual',
+  'The Progression — 4-session bundle': 'La Progresión — Paquete de 4 sesiones',
+  'The Commitment — 8 sessions monthly': 'El Compromiso — 8 sesiones mensuales',
+  'The Blueprint — Performance data tracking': 'El Plan — Seguimiento de datos de rendimiento',
+  'The Collective — Group session 4+': 'Lo Colectivo — Sesión grupal 4+',
+  'The Pacemaker provides young athletes with a supervised running partner, especially those who don\'t have someone to run alongside them. Each session focuses on building endurance, stamina, breathing control while running, and mental discipline. Training is tailored to each athlete\'s fitness level and goals, emphasizing consistency, confidence, and long-term development.': 'El Marcapasos brinda a jóvenes atletas un compañero de carrera supervisado, especialmente a quienes no tienen con quién entrenar. Cada sesión se enfoca en desarrollar resistencia, energía, control de la respiración al correr y disciplina mental. El entrenamiento se adapta al nivel físico y las metas de cada atleta, enfatizando la constancia, la confianza y el desarrollo a largo plazo.',
+  'Every marathon begins with a strong foundation. At Marathon>Race, we believe true athletic development is a marathon, not a sprint. Our individual training sessions focus on ball mastery, passing, shooting, speed, agility, strength, and conditioning, tailored to each athlete\'s abilities. We prioritize proper technique, consistency, and long-term improvement rather than chasing short-term results.': 'Todo maratón comienza con una base sólida. En Marathon>Race creemos que el verdadero desarrollo deportivo es un maratón, no una carrera corta. Nuestras sesiones individuales se enfocan en el dominio del balón, los pases, los tiros, la velocidad, la agilidad, la fuerza y el acondicionamiento, adaptados a las habilidades de cada atleta. Priorizamos la técnica correcta, la constancia y la mejora a largo plazo.',
+  'Progress isn\'t measured by how fast you start, but by how consistently you improve. At Marathon>Race, The Progression provides four structured training sessions focused on technical fundamentals, speed, strength, conditioning, and overall soccer performance. Each session builds upon the previous one, emphasizing purposeful repetition, discipline, and steady development rather than rushing toward immediate results.': 'El progreso no se mide por qué tan rápido comienzas, sino por qué tan constantemente mejoras. En Marathon>Race, La Progresión ofrece cuatro sesiones estructuradas enfocadas en fundamentos técnicos, velocidad, fuerza, acondicionamiento y rendimiento general en el fútbol.',
+  'The marathon isn\'t about who starts the fastest, but who remains committed to the journey. At Marathon>Race, The Commitment provides eight personalized training sessions per month focused on technical development, speed, strength, endurance, conditioning, and game intelligence. Each session is designed to build upon previous progress, helping athletes develop discipline, confidence, and consistency while working toward their long-term goals.': 'El maratón no se trata de quién comienza más rápido, sino de quién permanece comprometido con el camino. En Marathon>Race, El Compromiso ofrece ocho sesiones personalizadas al mes enfocadas en el desarrollo técnico, la velocidad, la fuerza, la resistencia, el acondicionamiento y la inteligencia de juego.',
+  'Every marathon has milestones, and every athlete deserves to see how far they\'ve come. At Marathon>Race, The Blueprint focuses on measuring long-term athletic development through structured data collection, including speed, strength, distance covered, ball touches, and technical improvements when measurable. Performance data is analyzed to identify strengths, weaknesses, and areas for continued growth. Parents receive a personalized monthly report featuring progress graphs, performance comparisons, coaching observations, and recommendations for future development.': 'Cada maratón tiene hitos, y cada atleta merece ver hasta dónde ha llegado. En Marathon>Race, El Plan se enfoca en medir el desarrollo deportivo a largo plazo mediante datos estructurados, incluyendo velocidad, fuerza, distancia recorrida, toques del balón y mejoras técnicas medibles.',
+  'The marathon may be an individual journey, but no athlete has to run it alone. At Marathon>Race, The Collective brings athletes together to develop technical fundamentals, speed, agility, fitness, teamwork, and game intelligence through structured drills and competitive situations. We believe true development comes from challenging one another, building discipline, and improving consistently rather than chasing short-term victories.': 'El maratón puede ser un camino individual, pero ningún atleta tiene que recorrerlo solo. En Marathon>Race, Lo Colectivo reúne a los atletas para desarrollar fundamentos técnicos, velocidad, agilidad, condición física, trabajo en equipo e inteligencia de juego mediante ejercicios estructurados y situaciones competitivas.',
+  'THE MARATHON MINDSET': 'LA MENTALIDAD DE MARATÓN',
+  'Progress is a': 'El progreso es una',
+  'practice.': 'práctica.',
+  'Development doesn\'t happen overnight. It happens one touch, one session, and one challenge at a time.': 'El desarrollo no ocurre de la noche a la mañana. Ocurre con cada toque, cada sesión y cada reto.',
+  'Start your journey': 'Comienza tu camino',
+  'Master the ball': 'Domina el balón',
+  'Build a strong technical foundation with purposeful touches and repetition.': 'Construye una base técnica sólida con toques y repeticiones con propósito.',
+  'Think the game': 'Piensa el juego',
+  'Develop awareness and make better decisions when it matters most.': 'Desarrolla la conciencia y toma mejores decisiones cuando más importa.',
+  'Play with confidence': 'Juega con confianza',
+  'Take what you learn in training onto the field with belief in your game.': 'Lleva lo aprendido en el entrenamiento al campo con confianza en tu juego.',
+  'MEET THE COACH': 'CONOCE AL ENTRENADOR',
+  'Coach': 'Entrenador',
+  'Soriano.': 'Soriano.',
+  'Marathon>Race | Pace Yourself': 'Marathon>Race | Conoce tu ritmo',
+  'Marathon>Race means Marathon Over Race. We believe true athletic development is a marathon, not a sprint. Our mission is to develop stronger, smarter, and more confident athletes through soccer fundamentals, fitness, strength, and conditioning.': 'Marathon>Race significa Maratón sobre Carrera. Creemos que el verdadero desarrollo deportivo es un maratón, no una carrera corta. Nuestra misión es desarrollar atletas más fuertes, inteligentes y seguros mediante fundamentos del fútbol, acondicionamiento, fuerza y resistencia.',
+  'We prioritize long-term growth over short-term results by emphasizing discipline, consistency, and purposeful training. Every session is another step toward lasting improvement.': 'Priorizamos el crecimiento a largo plazo sobre los resultados inmediatos, enfatizando la disciplina, la constancia y el entrenamiento con propósito. Cada sesión es otro paso hacia una mejora duradera.',
+  'We don\'t train to be the best for one day. We train to become better every day.': 'No entrenamos para ser los mejores por un día. Entrenamos para mejorar cada día.',
+  'Pace Yourself. Trust the Process. Go the Distance.': 'Conoce tu ritmo. Confía en el proceso. Llega hasta el final.',
+  'Master of Science in Applied Behavioral Analysis': 'Maestría en Ciencias en Análisis Conductual Aplicado',
+  'National University': 'National University',
+  'Apple Valley Storm': 'Apple Valley Storm',
+  'Head coach, U10': 'Entrenador principal, U10',
+  'Victor Valley College': 'Victor Valley College',
+  'Men\'s soccer assistant coach': 'Asistente de entrenador de fútbol masculino',
+  'VVC coaching page': 'Página de entrenador de VVC',
+  'EDUCATION': 'FORMACIÓN',
+  'COACHED AT': 'ENTRENÓ EN',
+  'SOCIAL MEDIA': 'REDES SOCIALES',
+  'INSIDE THE LAB': 'DENTRO DEL LABORATORIO',
+  'LAB.': 'LABORATORIO.',
+  'An inside look at Marathon>Race training sessions.': 'Una mirada interna a las sesiones de entrenamiento de Marathon>Race.',
+  'Share Video': 'Compartir video',
+  'Download MP4': 'Descargar MP4',
+  'Instagram': 'Instagram',
+  'Facebook': 'Facebook',
+  'Copy Link': 'Copiar enlace',
+  'PHOTO GALLERY.': 'GALERÍA DE FOTOS.',
+  'MARATHON>RACE MOMENTS': 'MOMENTOS MARATHON>RACE',
+  'PHOTO': 'FOTOS',
+  'GALLERY.': 'GALERÍA.',
+  'See athletes working through training, conditioning, and game-day preparation.': 'Mira a los atletas entrenando, desarrollando su condición física y preparándose para el día del partido.',
+  'Marathon>Race players praying before a session': 'Jugadores de Marathon>Race orando antes de una sesión',
+  'Marathon>Race players training on the field.': 'Jugadores de Marathon>Race entrenando en el campo.',
+  'Marathon>Race field session logo moment': 'Momento del logo de Marathon>Race en el campo',
+  'Marathon>Race coach leading agility training': 'Entrenador de Marathon>Race dirigiendo entrenamiento de agilidad',
+  'Marathon>Race night soccer training': 'Entrenamiento nocturno de fútbol de Marathon>Race',
+  'Marathon>Race sunset training session': 'Sesión de entrenamiento al atardecer de Marathon>Race',
+  'Marathon>Race sand agility drills': 'Ejercicios de agilidad en arena de Marathon>Race',
+  'Marathon>Race sand running drill': 'Ejercicio de carrera en arena de Marathon>Race',
+  'Marathon>Race field training session': 'Sesión de entrenamiento en el campo de Marathon>Race',
+  'FOR THE LOVE OF THE GAME': 'POR AMOR AL JUEGO',
+  'For the player': 'Para el jugador',
+  'who\'s ready.': 'que está listo.',
+  'Whether you\'re building your foundation or looking for an extra edge, this is a place to show up, work hard, and grow.': 'Ya sea que estés construyendo tu base o buscando una ventaja adicional, este es un lugar para presentarte, trabajar duro y crecer.',
+  'Bring your ambition. We\'ll bring the purpose.': 'Trae tu ambición. Nosotros pondremos el propósito.',
+  'Let\'s get to work': 'Manos a la obra',
+  'YOUR NEXT MOVE': 'TU PRÓXIMO PASO',
+  'Ready to put': '¿Listo para',
+  'in the': 'poner',
+  'work?': 'trabajo?',
+  'Tell us what you\'re looking for and take the first step toward your next level.': 'Cuéntanos qué buscas y da el primer paso hacia tu próximo nivel.',
+  'Let\'s talk training': 'Hablemos de entrenamiento',
+  'PLAYER NAME': 'NOMBRE DEL JUGADOR',
+  'YOUR EMAIL': 'TU CORREO',
+  'PHONE NUMBER': 'NÚMERO DE TELÉFONO',
+  'I\'M INTERESTED IN': 'ME INTERESA',
+  'Choose your plan': 'Elige tu plan',
+  'Not sure yet': 'Todavía no estoy seguro',
+  'A LITTLE ABOUT YOUR GOALS': 'UN POCO SOBRE TUS METAS',
+  'Create training request': 'Crear solicitud de entrenamiento',
+  'Requests are sent directly to sorianobryant@gmail.com.': 'Las solicitudes se envían directamente a sorianobryant@gmail.com.',
+  'MARATHON>RACE ATHLETES': 'ATLETAS MARATHON>RACE',
+  'Open in the ForActive app': 'Abrir en la aplicación ForActive',
+  'THE JOURNEY IS THE GAME.': 'EL CAMINO ES EL JUEGO.',
+  'INSTAGRAM': 'INSTAGRAM',
+  'BACK TO TOP': 'VOLVER ARRIBA',
+};
+
+const placeholderTranslations = {
+  'Your name': 'Tu nombre',
+  'you@example.com': 'tu@ejemplo.com',
+  '(555) 555-5555': '(555) 555-5555',
+  'What would you like to work on?': '¿En qué te gustaría trabajar?',
+  'Individual / Group': 'Individual / Grupal',
+  '80': '80',
+  'Focus, improvements, and next steps': 'Enfoque, mejoras y próximos pasos',
+};
+
+const setLanguage = (language) => {
+  document.documentElement.lang = language === 'es' ? 'es' : 'en';
+  document.title = language === 'es'
+    ? 'Marathon Soccer Academy | Entrena con propósito'
+    : 'Marathon Soccer Academy | Train with purpose';
+  const textNodes = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = textNodes.nextNode())) {
+    const current = node.textContent.trim();
+    if (!current) continue;
+    if (!node.dataset.originalText) node.dataset.originalText = current;
+    const original = node.dataset.originalText;
+    node.textContent = language === 'es' && spanishTranslations[original]
+      ? node.textContent.replace(current, spanishTranslations[original])
+      : node.textContent.replace(current, original);
+  }
+
+  document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach((field) => {
+    if (!field.dataset.originalPlaceholder) field.dataset.originalPlaceholder = field.placeholder;
+    const original = field.dataset.originalPlaceholder;
+    field.placeholder = language === 'es' && placeholderTranslations[original]
+      ? placeholderTranslations[original]
+      : original;
+  });
+
+  document.querySelectorAll('img[alt]').forEach((image) => {
+    if (!image.dataset.originalAlt) image.dataset.originalAlt = image.alt;
+    const original = image.dataset.originalAlt;
+    image.alt = language === 'es' && spanishTranslations[original]
+      ? spanishTranslations[original]
+      : original;
+  });
+
+  document.querySelectorAll('option').forEach((option) => {
+    if (!option.dataset.originalText) option.dataset.originalText = option.textContent.trim();
+    const original = option.dataset.originalText;
+    option.textContent = language === 'es' && spanishTranslations[original]
+      ? spanishTranslations[original]
+      : original;
+  });
+
+  if (languageToggle) {
+    languageToggle.textContent = language === 'es' ? 'English / Español' : 'Español / English';
+    languageToggle.setAttribute('aria-label', language === 'es' ? 'Switch to English' : 'Cambiar a español');
+  }
+  localStorage.setItem('marathonLanguage', language);
+};
+
+languageToggle?.addEventListener('click', () => {
+  const next = document.documentElement.lang === 'es' ? 'en' : 'es';
+  setLanguage(next);
+});
+
+setLanguage(localStorage.getItem('marathonLanguage') || 'en');
 const coachSignInLink = document.querySelector('#coach-sign-in-link');
 const coachDashboardSection = document.querySelector('#dashboard');
 

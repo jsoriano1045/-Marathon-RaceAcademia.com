@@ -34,6 +34,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .button-lime{background:var(--lime);color:var(--ink)}
 .button-lime:hover{background:#b6ff9a}
 .menu-toggle{display:none}
+.language-toggle{min-height:38px;padding:8px 12px;border:1px solid var(--lime);background:transparent;color:var(--text);cursor:pointer;font-family:"Share Tech Mono",ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.language-toggle:hover{background:var(--lime);color:var(--ink)}
 .hero{min-height:640px;display:grid;grid-template-columns:52% 48%;position:relative;background:var(--paper)}
 .hero-copy{padding:105px 7% 45px 12.1%;display:flex;flex-direction:column;align-items:flex-start}
 .eyebrow{font-family:"Share Tech Mono",ui-monospace,monospace;font-size:11px;font-weight:400;letter-spacing:.16em}
@@ -172,6 +174,7 @@ h2{font-size:clamp(36px,4vw,58px);line-height:1.05;letter-spacing:.02em;margin:2
   .navigation{display:none;position:absolute;top:72px;left:0;right:0;z-index:1001;background:rgba(1,12,6,.98);padding:20px 5% 25px;align-items:stretch;gap:0;max-height:calc(100vh - 72px);overflow-y:auto;box-shadow:0 10px 20px #00000055}
   .navigation.is-open{display:flex;flex-direction:column}
   .navigation>a:not(.button){display:flex;align-items:center;min-height:48px;padding:14px 0;pointer-events:auto}
+  .navigation .language-toggle{margin:8px 0;width:100%}
   .navigation .button{margin-top:10px}
   .hero{grid-template-columns:1fr 1fr;min-height:550px}
   .hero-copy{padding:80px 8% 35px 10%}
